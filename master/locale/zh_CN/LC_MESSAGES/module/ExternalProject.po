@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CMake master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 16:16+0000\n"
+"POT-Creation-Date: 2026-11-30 20:40+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -585,58 +585,66 @@ msgstr ""
 
 #: ../../../../Modules/ExternalProject.cmake:359
 msgid ""
-"If ``GIT_SHALLOW`` is enabled then ``GIT_TAG`` works only with branch names "
-"and tags.  A commit hash is not allowed."
+"If ``GIT_SHALLOW`` is enabled then ``GIT_TAG`` works only with branch names, "
+"tags, and full commit hashes.  An abbreviated commit hash is not allowed."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:362
+#: ../../../../Modules/ExternalProject.cmake:363
+msgid ""
+"A full commit hash may be used with ``GIT_SHALLOW``.  A shallow clone "
+"contains only the branch tips and tags, so a commit that is neither is then "
+"fetched by itself.  This requires a server that sends commits it does not "
+"advertise, as servers using Git protocol version 2 do."
+msgstr ""
+
+#: ../../../../Modules/ExternalProject.cmake:369
 msgid ""
 "Note that if not provided, ``GIT_TAG`` defaults to ``master``, not the "
 "default Git branch name."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:365
+#: ../../../../Modules/ExternalProject.cmake:372
 msgid "``GIT_REMOTE_NAME <name>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:366
+#: ../../../../Modules/ExternalProject.cmake:373
 msgid ""
 "The optional name of the remote. If this option is not specified, it "
 "defaults to ``origin``."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:369
+#: ../../../../Modules/ExternalProject.cmake:376
 msgid "``GIT_SUBMODULES <module>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:370
+#: ../../../../Modules/ExternalProject.cmake:377
 msgid ""
 "Specific git submodules that should also be updated. If this option is not "
 "provided, all git submodules will be updated."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:373
+#: ../../../../Modules/ExternalProject.cmake:380
 msgid ""
 "When :policy:`CMP0097` is set to ``NEW``, if this value is set to an empty "
 "string then no submodules are initialized or updated."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:377
+#: ../../../../Modules/ExternalProject.cmake:384
 msgid "``GIT_SUBMODULES_RECURSE <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:380
+#: ../../../../Modules/ExternalProject.cmake:387
 msgid ""
 "Specify whether git submodules (if any) should update recursively by passing "
 "the ``--recursive`` flag to ``git submodule update``. If not specified, the "
 "default is on."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:384
+#: ../../../../Modules/ExternalProject.cmake:391
 msgid "``GIT_SHALLOW <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:387
+#: ../../../../Modules/ExternalProject.cmake:394
 msgid ""
 "When this option is enabled, the ``git clone`` operation will be given the "
 "``--depth 1`` option. This performs a shallow clone, which avoids "
@@ -644,11 +652,11 @@ msgid ""
 "by the ``GIT_TAG`` option."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:392
+#: ../../../../Modules/ExternalProject.cmake:399
 msgid "``GIT_PROGRESS <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:395
+#: ../../../../Modules/ExternalProject.cmake:402
 msgid ""
 "When enabled, this option instructs the ``git clone`` operation to report "
 "its progress by passing it the ``--progress`` option. Without this option, "
@@ -659,11 +667,11 @@ msgid ""
 "projects are used."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:403
+#: ../../../../Modules/ExternalProject.cmake:410
 msgid "``GIT_CONFIG <option1> [<option2>...]``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:406
+#: ../../../../Modules/ExternalProject.cmake:413
 msgid ""
 "Specify a list of config options to pass to ``git clone``. Each option "
 "listed will be transformed into its own ``--config <option>`` on the ``git "
@@ -671,32 +679,32 @@ msgid ""
 "``key=value``."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:411
+#: ../../../../Modules/ExternalProject.cmake:418
 msgid "``GIT_REMOTE_UPDATE_STRATEGY <strategy>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:414
+#: ../../../../Modules/ExternalProject.cmake:421
 msgid ""
 "When ``GIT_TAG`` refers to a remote branch, this option can be used to "
 "specify how the update step behaves.  The ``<strategy>`` must be one of the "
 "following:"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:418
+#: ../../../../Modules/ExternalProject.cmake:425
 msgid "``CHECKOUT``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:419
+#: ../../../../Modules/ExternalProject.cmake:426
 msgid ""
 "Ignore the local branch and always checkout the branch specified by "
 "``GIT_TAG``."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:422
+#: ../../../../Modules/ExternalProject.cmake:429
 msgid "``REBASE``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:423
+#: ../../../../Modules/ExternalProject.cmake:430
 msgid ""
 "Try to rebase the current branch to the one specified by ``GIT_TAG``. If "
 "there are local uncommitted changes, they will be stashed first and popped "
@@ -709,11 +717,11 @@ msgid ""
 "situation, ``REBASE`` will silently be treated as ``CHECKOUT`` instead."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:435
+#: ../../../../Modules/ExternalProject.cmake:442
 msgid "``REBASE_CHECKOUT``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:436
+#: ../../../../Modules/ExternalProject.cmake:443
 msgid ""
 "Same as ``REBASE`` except if the rebase fails, an annotated tag will be "
 "created at the original ``HEAD`` position from before the rebase and then "
@@ -725,7 +733,7 @@ msgid ""
 "uncommitted changes that cannot be popped successfully."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:446
+#: ../../../../Modules/ExternalProject.cmake:453
 msgid ""
 "The variable ``CMAKE_EP_GIT_REMOTE_UPDATE_STRATEGY`` can be set to override "
 "the default strategy.  This variable should not be set by a project, it is "
@@ -735,13 +743,13 @@ msgid ""
 "builds resulting from conflicts during rebase operations."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:454
+#: ../../../../Modules/ExternalProject.cmake:461
 msgid ""
 "The following variables can be set to control the retry behavior for ``git "
 "clone`` operations:"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:461
+#: ../../../../Modules/ExternalProject.cmake:468
 msgid ""
 "Specifies the number of times to retry a ``git clone`` operation if it "
 "fails.  The default is ``2`` retries.  The first attempt is not counted as a "
@@ -751,7 +759,7 @@ msgid ""
 "or rate limiting from git hosting services."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:472
+#: ../../../../Modules/ExternalProject.cmake:479
 msgid ""
 "Specifies the delay in seconds between retry attempts for git clone "
 "operations.  The default is ``0`` seconds (no delay between retries). This "
@@ -760,128 +768,128 @@ msgid ""
 "git hosting services, where immediate retries would also be rejected."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:480
+#: ../../../../Modules/ExternalProject.cmake:487
 msgid "Subversion"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:482
+#: ../../../../Modules/ExternalProject.cmake:489
 msgid "``SVN_REPOSITORY <url>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:483
+#: ../../../../Modules/ExternalProject.cmake:490
 msgid "URL of the Subversion repository."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:485
+#: ../../../../Modules/ExternalProject.cmake:492
 msgid "``SVN_REVISION -r<rev>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:486
+#: ../../../../Modules/ExternalProject.cmake:493
 msgid "Revision to checkout from the Subversion repository."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:488
+#: ../../../../Modules/ExternalProject.cmake:495
 msgid "``SVN_USERNAME <username>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:489
+#: ../../../../Modules/ExternalProject.cmake:496
 msgid "Username for the Subversion checkout and update."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:491
+#: ../../../../Modules/ExternalProject.cmake:498
 msgid "``SVN_PASSWORD <password>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:492
+#: ../../../../Modules/ExternalProject.cmake:499
 msgid "Password for the Subversion checkout and update."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:494
+#: ../../../../Modules/ExternalProject.cmake:501
 msgid "``SVN_TRUST_CERT <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:495
+#: ../../../../Modules/ExternalProject.cmake:502
 msgid ""
 "Specifies whether to trust the Subversion server site certificate. If "
 "enabled, the ``--trust-server-cert`` option is passed to the ``svn`` "
 "checkout and update commands."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:500
+#: ../../../../Modules/ExternalProject.cmake:507
 msgid "Mercurial"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:502
+#: ../../../../Modules/ExternalProject.cmake:509
 msgid "``HG_REPOSITORY <url>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:503
+#: ../../../../Modules/ExternalProject.cmake:510
 msgid "URL of the mercurial repository."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:505
+#: ../../../../Modules/ExternalProject.cmake:512
 msgid "``HG_TAG <tag>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:506
+#: ../../../../Modules/ExternalProject.cmake:513
 msgid "Mercurial branch name, tag or commit id."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:509
+#: ../../../../Modules/ExternalProject.cmake:516
 msgid "CVS"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:511
+#: ../../../../Modules/ExternalProject.cmake:518
 msgid "``CVS_REPOSITORY <cvsroot>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:512
+#: ../../../../Modules/ExternalProject.cmake:519
 msgid "CVSROOT of the CVS repository."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:514
+#: ../../../../Modules/ExternalProject.cmake:521
 msgid "``CVS_MODULE <mod>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:515
+#: ../../../../Modules/ExternalProject.cmake:522
 msgid "Module to checkout from the CVS repository."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:517
+#: ../../../../Modules/ExternalProject.cmake:524
 msgid "``CVS_TAG <tag>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:518
+#: ../../../../Modules/ExternalProject.cmake:525
 msgid "Tag to checkout from the CVS repository."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:521
+#: ../../../../Modules/ExternalProject.cmake:528
 msgid "Update Step Options"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:523
+#: ../../../../Modules/ExternalProject.cmake:530
 msgid ""
 "Whenever CMake is re-run, by default the external project's sources will be "
 "updated if the download method supports updates (e.g. a git repository would "
 "be checked if the ``GIT_TAG`` does not refer to a specific commit)."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:527
+#: ../../../../Modules/ExternalProject.cmake:534
 msgid "``UPDATE_COMMAND <cmd>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:528
+#: ../../../../Modules/ExternalProject.cmake:535
 msgid ""
 "Overrides the download method's update step with a custom command. The "
 "command may use :manual:`generator expressions <cmake-generator-"
 "expressions(7)>`."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:532
+#: ../../../../Modules/ExternalProject.cmake:539
 msgid "``UPDATE_DISCONNECTED <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:535
+#: ../../../../Modules/ExternalProject.cmake:542
 msgid ""
 "When enabled, this option causes the update step to be skipped (but see "
 "below for changed behavior where this is not the case). It does not prevent "
@@ -892,7 +900,7 @@ msgid ""
 "download step though)."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:545
+#: ../../../../Modules/ExternalProject.cmake:552
 msgid ""
 "When ``UPDATE_DISCONNECTED`` is true, the update step will be executed if "
 "any details about the update or download step are changed. Furthermore, if "
@@ -901,7 +909,7 @@ msgid ""
 "is not known locally, the update step will halt with a fatal error."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:552
+#: ../../../../Modules/ExternalProject.cmake:559
 msgid ""
 "When this option is present, it is generally advisable to make the value a "
 "cache variable under the developer's control rather than hard-coding it. If "
@@ -916,21 +924,21 @@ msgid ""
 "directory property)."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:564
+#: ../../../../Modules/ExternalProject.cmake:571
 msgid ""
 "This may cause a step target to be created automatically for the "
 "``download`` step.  See policy :policy:`CMP0114`."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:568
+#: ../../../../Modules/ExternalProject.cmake:575
 msgid "Patch Step Options"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:570
+#: ../../../../Modules/ExternalProject.cmake:577
 msgid "``PATCH_COMMAND <cmd>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:571
+#: ../../../../Modules/ExternalProject.cmake:578
 msgid ""
 "Specifies a custom command to patch the sources after an update. By default, "
 "no patch command is defined. Note that it can be quite difficult to define "
@@ -940,22 +948,22 @@ msgid ""
 "updating to the new tag."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:579
+#: ../../../../Modules/ExternalProject.cmake:586
 msgid "Configure Step Options"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:581
+#: ../../../../Modules/ExternalProject.cmake:588
 msgid ""
 "The configure step is run after the download and update steps. By default, "
 "the external project is assumed to be a CMake project, but this can be "
 "overridden if required."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:585
+#: ../../../../Modules/ExternalProject.cmake:592
 msgid "``CONFIGURE_COMMAND <cmd>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:586
+#: ../../../../Modules/ExternalProject.cmake:593
 msgid ""
 "The default configure command runs CMake with a few options based on the "
 "main project.  The options added are typically only those needed to use the "
@@ -966,14 +974,14 @@ msgid ""
 "``CMAKE_CACHE_DEFAULT_ARGS`` below)."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:594
+#: ../../../../Modules/ExternalProject.cmake:601
 msgid ""
 "When policy :policy:`CMP0225` is set to ``NEW``, the default configure "
 "command also sets :variable:`CMAKE_INSTALL_PREFIX` to ``<INSTALL_DIR>``, "
 "unless the caller specifies a prefix of their own."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:598
+#: ../../../../Modules/ExternalProject.cmake:605
 msgid ""
 "For non-CMake external projects, the ``CONFIGURE_COMMAND`` option must be "
 "used to override the default configure command (:manual:`generator "
@@ -982,11 +990,11 @@ msgid ""
 "the command to execute."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:604
+#: ../../../../Modules/ExternalProject.cmake:611
 msgid "``CMAKE_COMMAND /.../cmake``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:605
+#: ../../../../Modules/ExternalProject.cmake:612
 msgid ""
 "Specify an alternative cmake executable for the configure step (use an "
 "absolute path). This is generally not recommended, since it is usually "
@@ -995,11 +1003,11 @@ msgid ""
 "``CONFIGURE_COMMAND``."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:611
+#: ../../../../Modules/ExternalProject.cmake:618
 msgid "``CMAKE_GENERATOR <gen>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:612
+#: ../../../../Modules/ExternalProject.cmake:619
 msgid ""
 "Override the CMake generator used for the configure step. Without this "
 "option, the same generator as the main build will be used. This option is "
@@ -1007,44 +1015,44 @@ msgid ""
 "``CONFIGURE_COMMAND`` option."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:617
+#: ../../../../Modules/ExternalProject.cmake:624
 msgid "``CMAKE_GENERATOR_PLATFORM <platform>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:620
+#: ../../../../Modules/ExternalProject.cmake:627
 msgid ""
 "Pass a generator-specific platform name to the CMake command "
 "(see :variable:`CMAKE_GENERATOR_PLATFORM`). It is an error to provide this "
 "option without the ``CMAKE_GENERATOR`` option."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:624
+#: ../../../../Modules/ExternalProject.cmake:631
 msgid "``CMAKE_GENERATOR_TOOLSET <toolset>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:625
+#: ../../../../Modules/ExternalProject.cmake:632
 msgid ""
 "Pass a generator-specific toolset name to the CMake command "
 "(see :variable:`CMAKE_GENERATOR_TOOLSET`). It is an error to provide this "
 "option without the ``CMAKE_GENERATOR`` option."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:629
+#: ../../../../Modules/ExternalProject.cmake:636
 msgid "``CMAKE_GENERATOR_INSTANCE <instance>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:632
+#: ../../../../Modules/ExternalProject.cmake:639
 msgid ""
 "Pass a generator-specific instance selection to the CMake command "
 "(see :variable:`CMAKE_GENERATOR_INSTANCE`). It is an error to provide this "
 "option without the ``CMAKE_GENERATOR`` option."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:636
+#: ../../../../Modules/ExternalProject.cmake:643
 msgid "``CMAKE_ARGS <arg>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:637
+#: ../../../../Modules/ExternalProject.cmake:644
 msgid ""
 "The specified arguments are passed to the :program:`cmake` command line. "
 "They can be any argument the :program:`cmake` command understands, not just "
@@ -1052,18 +1060,18 @@ msgid ""
 "<cmake(1)>`)."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:642
-#: ../../../../Modules/ExternalProject.cmake:654
+#: ../../../../Modules/ExternalProject.cmake:649
+#: ../../../../Modules/ExternalProject.cmake:661
 msgid ""
 "Arguments may use :manual:`generator expressions <cmake-generator-"
 "expressions(7)>`."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:646
+#: ../../../../Modules/ExternalProject.cmake:653
 msgid "``CMAKE_CACHE_ARGS <arg>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:647
+#: ../../../../Modules/ExternalProject.cmake:654
 msgid ""
 "This is an alternate way of specifying cache variables where command line "
 "length issues may become a problem. The arguments are expected to be in the "
@@ -1073,11 +1081,11 @@ msgid ""
 "using the :manual:`cmake -C <cmake(1)>` command line option."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:658
+#: ../../../../Modules/ExternalProject.cmake:665
 msgid "``CMAKE_CACHE_DEFAULT_ARGS <arg>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:661
+#: ../../../../Modules/ExternalProject.cmake:668
 msgid ""
 "This is the same as the ``CMAKE_CACHE_ARGS`` option except the ``set()`` "
 "commands do not include the ``FORCE`` keyword. This means the values act as "
@@ -1087,18 +1095,18 @@ msgid ""
 "or reuses previous build contents."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:668
+#: ../../../../Modules/ExternalProject.cmake:675
 msgid ""
 "If the CMake generator is the ``Green Hills MULTI`` and not overridden, the "
 "original project's settings for the GHS toolset and target system "
 "customization cache variables are propagated into the external project."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:673
+#: ../../../../Modules/ExternalProject.cmake:680
 msgid "``SOURCE_SUBDIR <dir>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:676
+#: ../../../../Modules/ExternalProject.cmake:683
 msgid ""
 "When no ``CONFIGURE_COMMAND`` option is specified, the configure step "
 "assumes the external project has a ``CMakeLists.txt`` file at the top of its "
@@ -1108,17 +1116,17 @@ msgid ""
 "it will be interpreted as being relative to ``SOURCE_DIR``."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:684
+#: ../../../../Modules/ExternalProject.cmake:691
 msgid ""
 "When ``BUILD_IN_SOURCE`` option is enabled, the ``BUILD_COMMAND`` is used to "
 "point to an alternative directory within the source tree."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:688
+#: ../../../../Modules/ExternalProject.cmake:695
 msgid "``CONFIGURE_HANDLED_BY_BUILD <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:691
+#: ../../../../Modules/ExternalProject.cmake:698
 msgid ""
 "Enabling this option relaxes the dependencies of the configure step on other "
 "external projects to order-only. This means the configure step will be "
@@ -1130,20 +1138,20 @@ msgid ""
 "needs to be rerun."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:700
+#: ../../../../Modules/ExternalProject.cmake:707
 msgid "``CONFIGURE_ENVIRONMENT_MODIFICATION <modification>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:703
+#: ../../../../Modules/ExternalProject.cmake:710
 msgid ""
 "Specify environment variables that should be modified for the configure step."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:705
-#: ../../../../Modules/ExternalProject.cmake:812
-#: ../../../../Modules/ExternalProject.cmake:883
-#: ../../../../Modules/ExternalProject.cmake:934
-#: ../../../../Modules/ExternalProject.cmake:1177
+#: ../../../../Modules/ExternalProject.cmake:712
+#: ../../../../Modules/ExternalProject.cmake:819
+#: ../../../../Modules/ExternalProject.cmake:890
+#: ../../../../Modules/ExternalProject.cmake:941
+#: ../../../../Modules/ExternalProject.cmake:1184
 msgid ""
 "Set a :ref:`semicolon-separated list <CMake Language Lists>` of environment "
 "variables and values of the form ``MYVAR=OP:VALUE``, where ``MYVAR`` is the "
@@ -1206,7 +1214,7 @@ msgid ""
 "``MYVAR`` using ``;`` as the separator."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:713
+#: ../../../../Modules/ExternalProject.cmake:720
 msgid ""
 "ExternalProject_Add(example\n"
 "  ... # Download options, etc...\n"
@@ -1216,20 +1224,20 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:722
+#: ../../../../Modules/ExternalProject.cmake:729
 msgid ""
 "This snippet defines two environment variables when configuring the example "
 "project. The ``SDKROOT`` environment variable is set to ``macosx``, while "
 "the value of ``PKG_CONFIG_PATH`` is forwarded to the external project."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:726
+#: ../../../../Modules/ExternalProject.cmake:733
 msgid ""
 "Environment modifications work with ``LIST_SEPARATOR`` to replace the "
 "separator with a ``;`` in the environment variable."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:729
+#: ../../../../Modules/ExternalProject.cmake:736
 msgid ""
 "ExternalProject_Add(example\n"
 "  ... # Download options, etc...\n"
@@ -1239,17 +1247,17 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:738
+#: ../../../../Modules/ExternalProject.cmake:745
 msgid ""
 "This snippet and the environment variable ``LIST_VAR`` is passed to the "
 "configure command invocation with the value ``a;b;c``."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:743
+#: ../../../../Modules/ExternalProject.cmake:750
 msgid "Build Step Options"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:745
+#: ../../../../Modules/ExternalProject.cmake:752
 msgid ""
 "If the configure step assumed the external project uses CMake as its build "
 "system, the build step will also. Otherwise, the build step will assume a "
@@ -1258,7 +1266,7 @@ msgid ""
 "required."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:751
+#: ../../../../Modules/ExternalProject.cmake:758
 msgid ""
 "If both the main project and the external project use make as their build "
 "tool, the build step of the external project is invoked as a recursive make "
@@ -1271,11 +1279,11 @@ msgid ""
 "tool)."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:761
+#: ../../../../Modules/ExternalProject.cmake:768
 msgid "``BUILD_COMMAND <cmd>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:762
+#: ../../../../Modules/ExternalProject.cmake:769
 msgid ""
 "Overrides the default build command (:manual:`generator expressions <cmake-"
 "generator-expressions(7)>` are supported). If this option is not given, the "
@@ -1286,11 +1294,11 @@ msgid ""
 "do nothing."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:771
+#: ../../../../Modules/ExternalProject.cmake:778
 msgid "``BUILD_IN_SOURCE <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:772
+#: ../../../../Modules/ExternalProject.cmake:779
 msgid ""
 "When this option is enabled, the build will be done directly within the "
 "external project's source tree. This should generally be avoided, the use of "
@@ -1299,11 +1307,11 @@ msgid ""
 "should not be specified if building in-source."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:778
+#: ../../../../Modules/ExternalProject.cmake:785
 msgid "``BUILD_ALWAYS <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:779
+#: ../../../../Modules/ExternalProject.cmake:786
 msgid ""
 "Enabling this option forces the build step to always be run. This can be the "
 "easiest way to robustly ensure that the external project's own build "
@@ -1315,11 +1323,11 @@ msgid ""
 "the sources in ``SOURCE_DIR``)."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:788
+#: ../../../../Modules/ExternalProject.cmake:795
 msgid "``BUILD_BYPRODUCTS <file>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:791
+#: ../../../../Modules/ExternalProject.cmake:798
 msgid ""
 "Specifies files that will be generated by the build command but which might "
 "or might not have their modification time updated by subsequent builds. This "
@@ -1329,11 +1337,11 @@ msgid ""
 "to :command:`add_custom_command`, which has additional documentation."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:799
+#: ../../../../Modules/ExternalProject.cmake:806
 msgid "``BUILD_JOB_SERVER_AWARE <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:802
+#: ../../../../Modules/ExternalProject.cmake:809
 msgid ""
 "Specifies that the build step is aware of the GNU Make job server. See "
 "the :command:`add_custom_command` documentation of its ``JOB_SERVER_AWARE`` "
@@ -1341,20 +1349,20 @@ msgid ""
 "``BUILD_COMMAND`` is specified."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:807
+#: ../../../../Modules/ExternalProject.cmake:814
 msgid "``BUILD_ENVIRONMENT_MODIFICATION <modification>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:810
+#: ../../../../Modules/ExternalProject.cmake:817
 msgid ""
 "Specify environment variables that should be modified for the build step."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:821
+#: ../../../../Modules/ExternalProject.cmake:828
 msgid "Install Step Options"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:823
+#: ../../../../Modules/ExternalProject.cmake:830
 msgid ""
 "If the configure step assumed the external project uses CMake as its build "
 "system, the install step will also. Otherwise, the install step will assume "
@@ -1362,11 +1370,11 @@ msgid ""
 "step. This can be overridden with custom install commands if required."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:828
+#: ../../../../Modules/ExternalProject.cmake:835
 msgid "``INSTALL_COMMAND <cmd>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:829
+#: ../../../../Modules/ExternalProject.cmake:836
 msgid ""
 "The external project's own install step is invoked as part of the main "
 "project's *build*. It is done after the external project's build step and "
@@ -1382,11 +1390,11 @@ msgid ""
 "do nothing."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:843
+#: ../../../../Modules/ExternalProject.cmake:850
 msgid "``INSTALL_BYPRODUCTS <file>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:846
+#: ../../../../Modules/ExternalProject.cmake:853
 msgid ""
 "Specifies files that will be generated by the install command but which "
 "might or might not have their modification time updated by subsequent "
@@ -1396,11 +1404,11 @@ msgid ""
 "to :command:`add_custom_command`, which has additional documentation."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:854
+#: ../../../../Modules/ExternalProject.cmake:861
 msgid "``INSTALL_JOB_SERVER_AWARE <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:857
+#: ../../../../Modules/ExternalProject.cmake:864
 msgid ""
 "Specifies that the install step is aware of the GNU Make job server. See "
 "the :command:`add_custom_command` documentation of its ``JOB_SERVER_AWARE`` "
@@ -1408,20 +1416,20 @@ msgid ""
 "``INSTALL_COMMAND`` is specified."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:863
+#: ../../../../Modules/ExternalProject.cmake:870
 msgid ""
 "If the :envvar:`CMAKE_INSTALL_MODE` environment variable is set when the "
 "main project is built, it will only have an effect if the following "
 "conditions are met:"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:867
+#: ../../../../Modules/ExternalProject.cmake:874
 msgid ""
 "The main project's configure step assumed the external project uses CMake as "
 "its build system."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:869
+#: ../../../../Modules/ExternalProject.cmake:876
 msgid ""
 "The external project's install command actually runs. Note that due to the "
 "way ``ExternalProject`` may use timestamps internally, if nothing the "
@@ -1429,37 +1437,37 @@ msgid ""
 "also not need to run."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:874
+#: ../../../../Modules/ExternalProject.cmake:881
 msgid ""
 "Note also that ``ExternalProject`` does not check whether "
 "the :envvar:`CMAKE_INSTALL_MODE` environment variable changes from one run "
 "to another."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:878
+#: ../../../../Modules/ExternalProject.cmake:885
 msgid "``INSTALL_ENVIRONMENT_MODIFICATION <modification>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:881
+#: ../../../../Modules/ExternalProject.cmake:888
 msgid ""
 "Specify environment variables that should be modified for the install step."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:892
+#: ../../../../Modules/ExternalProject.cmake:899
 msgid "Test Step Options"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:894
+#: ../../../../Modules/ExternalProject.cmake:901
 msgid ""
 "The test step is only defined if at least one of the following ``TEST_...`` "
 "options are provided."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:897
+#: ../../../../Modules/ExternalProject.cmake:904
 msgid "``TEST_COMMAND <cmd>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:898
+#: ../../../../Modules/ExternalProject.cmake:905
 msgid ""
 "Overrides the default test command (:manual:`generator expressions <cmake-"
 "generator-expressions(7)>` are supported). If this option is not given, the "
@@ -1471,22 +1479,22 @@ msgid ""
 "options altogether if the test step target is not needed."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:908
+#: ../../../../Modules/ExternalProject.cmake:915
 msgid "``TEST_BEFORE_INSTALL <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:909
+#: ../../../../Modules/ExternalProject.cmake:916
 msgid ""
 "When this option is enabled, the test step will be executed before the "
 "install step. The default behavior is for the test step to run after the "
 "install step."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:913
+#: ../../../../Modules/ExternalProject.cmake:920
 msgid "``TEST_AFTER_INSTALL <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:914
+#: ../../../../Modules/ExternalProject.cmake:921
 msgid ""
 "This option is mainly useful as a way to indicate that the test step is "
 "desired but all default behavior is sufficient. Specifying this option with "
@@ -1495,11 +1503,11 @@ msgid ""
 "``TEST_AFTER_INSTALL`` are enabled, the latter is silently ignored."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:920
+#: ../../../../Modules/ExternalProject.cmake:927
 msgid "``TEST_EXCLUDE_FROM_MAIN <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:923
+#: ../../../../Modules/ExternalProject.cmake:930
 msgid ""
 "If enabled, the main build's default ALL target will not depend on the test "
 "step. This can be a useful way of ensuring the test step is defined but only "
@@ -1508,20 +1516,20 @@ msgid ""
 "policy :policy:`CMP0114`."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:929
+#: ../../../../Modules/ExternalProject.cmake:936
 msgid "``TEST_ENVIRONMENT_MODIFICATION <modification>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:932
+#: ../../../../Modules/ExternalProject.cmake:939
 msgid ""
 "Specify environment variables that should be modified for the test step."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:943
+#: ../../../../Modules/ExternalProject.cmake:950
 msgid "Output Logging Options"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:945
+#: ../../../../Modules/ExternalProject.cmake:952
 msgid ""
 "Each of the following ``LOG_...`` options can be used to wrap the relevant "
 "step in a script to capture its output to files. The log files will be "
@@ -1529,77 +1537,77 @@ msgid ""
 "with step-specific file names."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:950
+#: ../../../../Modules/ExternalProject.cmake:957
 msgid "``LOG_DOWNLOAD <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:951
+#: ../../../../Modules/ExternalProject.cmake:958
 msgid "When enabled, the output of the download step is logged to files."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:953
+#: ../../../../Modules/ExternalProject.cmake:960
 msgid "``LOG_UPDATE <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:954
+#: ../../../../Modules/ExternalProject.cmake:961
 msgid "When enabled, the output of the update step is logged to files."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:956
+#: ../../../../Modules/ExternalProject.cmake:963
 msgid "``LOG_PATCH <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:959
+#: ../../../../Modules/ExternalProject.cmake:966
 msgid "When enabled, the output of the patch step is logged to files."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:961
+#: ../../../../Modules/ExternalProject.cmake:968
 msgid "``LOG_CONFIGURE <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:962
+#: ../../../../Modules/ExternalProject.cmake:969
 msgid "When enabled, the output of the configure step is logged to files."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:964
+#: ../../../../Modules/ExternalProject.cmake:971
 msgid "``LOG_BUILD <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:965
+#: ../../../../Modules/ExternalProject.cmake:972
 msgid "When enabled, the output of the build step is logged to files."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:967
+#: ../../../../Modules/ExternalProject.cmake:974
 msgid "``LOG_INSTALL <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:968
+#: ../../../../Modules/ExternalProject.cmake:975
 msgid "When enabled, the output of the install step is logged to files."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:970
+#: ../../../../Modules/ExternalProject.cmake:977
 msgid "``LOG_TEST <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:971
+#: ../../../../Modules/ExternalProject.cmake:978
 msgid "When enabled, the output of the test step is logged to files."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:973
+#: ../../../../Modules/ExternalProject.cmake:980
 msgid "``LOG_MERGED_STDOUTERR <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:976
+#: ../../../../Modules/ExternalProject.cmake:983
 msgid ""
 "When enabled, stdout and stderr will be merged for any step whose output is "
 "being logged to files."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:979
+#: ../../../../Modules/ExternalProject.cmake:986
 msgid "``LOG_OUTPUT_ON_FAILURE <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:982
+#: ../../../../Modules/ExternalProject.cmake:989
 msgid ""
 "This option only has an effect if at least one of the other ``LOG_<step>`` "
 "options is enabled.  If an error occurs for a step which has logging to file "
@@ -1609,11 +1617,11 @@ msgid ""
 "console."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:990
+#: ../../../../Modules/ExternalProject.cmake:997
 msgid "Terminal Access Options"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:994
+#: ../../../../Modules/ExternalProject.cmake:1001
 msgid ""
 "Steps can be given direct access to the terminal in some cases. Giving a "
 "step access to the terminal may allow it to receive terminal input if "
@@ -1623,71 +1631,71 @@ msgid ""
 "to the terminal individually via the following options:"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1001
+#: ../../../../Modules/ExternalProject.cmake:1008
 msgid "``USES_TERMINAL_DOWNLOAD <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1002
+#: ../../../../Modules/ExternalProject.cmake:1009
 msgid "Give the download step access to the terminal."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1004
+#: ../../../../Modules/ExternalProject.cmake:1011
 msgid "``USES_TERMINAL_UPDATE <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1005
+#: ../../../../Modules/ExternalProject.cmake:1012
 msgid "Give the update step access to the terminal."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1007
+#: ../../../../Modules/ExternalProject.cmake:1014
 msgid "``USES_TERMINAL_PATCH <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1010
+#: ../../../../Modules/ExternalProject.cmake:1017
 msgid "Give the patch step access to the terminal."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1012
+#: ../../../../Modules/ExternalProject.cmake:1019
 msgid "``USES_TERMINAL_CONFIGURE <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1013
+#: ../../../../Modules/ExternalProject.cmake:1020
 msgid "Give the configure step access to the terminal."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1015
+#: ../../../../Modules/ExternalProject.cmake:1022
 msgid "``USES_TERMINAL_BUILD <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1016
+#: ../../../../Modules/ExternalProject.cmake:1023
 msgid "Give the build step access to the terminal."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1018
+#: ../../../../Modules/ExternalProject.cmake:1025
 msgid "``USES_TERMINAL_INSTALL <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1019
+#: ../../../../Modules/ExternalProject.cmake:1026
 msgid "Give the install step access to the terminal."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1021
+#: ../../../../Modules/ExternalProject.cmake:1028
 msgid "``USES_TERMINAL_TEST <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1022
+#: ../../../../Modules/ExternalProject.cmake:1029
 msgid "Give the test step access to the terminal."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1025
+#: ../../../../Modules/ExternalProject.cmake:1032
 msgid "Target Options"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1027
+#: ../../../../Modules/ExternalProject.cmake:1034
 msgid "``DEPENDS <targets>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1028
+#: ../../../../Modules/ExternalProject.cmake:1035
 msgid ""
 "Specify other targets on which the external project depends. The other "
 "targets will be brought up to date before any of the external project's "
@@ -1699,21 +1707,21 @@ msgid ""
 "``<targets>``."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1037
+#: ../../../../Modules/ExternalProject.cmake:1044
 msgid "``EXCLUDE_FROM_ALL <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1038
+#: ../../../../Modules/ExternalProject.cmake:1045
 msgid ""
 "When enabled, this option excludes the external project from the default ALL "
 "target of the main build."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1041
+#: ../../../../Modules/ExternalProject.cmake:1048
 msgid "``STEP_TARGETS <step-target>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1042
+#: ../../../../Modules/ExternalProject.cmake:1049
 msgid ""
 "Generate custom targets for the specified steps. This is required if the "
 "steps need to be triggered manually or if they need to be used as "
@@ -1723,15 +1731,15 @@ msgid ""
 "of the effects of this option."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1049
+#: ../../../../Modules/ExternalProject.cmake:1056
 msgid "``INDEPENDENT_STEP_TARGETS <step-target>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1050
+#: ../../../../Modules/ExternalProject.cmake:1057
 msgid "This is allowed only if policy :policy:`CMP0114` is not set to ``NEW``."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1053
+#: ../../../../Modules/ExternalProject.cmake:1060
 msgid ""
 "Generates custom targets for the specified steps and prevent these targets "
 "from having the usual dependencies applied to them. If this option is not "
@@ -1744,15 +1752,15 @@ msgid ""
 "of the effects of this option."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1064
+#: ../../../../Modules/ExternalProject.cmake:1071
 msgid "Miscellaneous Options"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1066
+#: ../../../../Modules/ExternalProject.cmake:1073
 msgid "``LIST_SEPARATOR <sep>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1067
+#: ../../../../Modules/ExternalProject.cmake:1074
 msgid ""
 "For any of the various ``..._COMMAND`` options, ``CMAKE_ARGS``, and "
 "`..._ENVIRONMENT_MODIFICATION`` operations, ``ExternalProject`` will replace "
@@ -1764,7 +1772,7 @@ msgid ""
 "allows for passing list values to CMake cache variables on the command line:"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1077
+#: ../../../../Modules/ExternalProject.cmake:1084
 msgid ""
 "ExternalProject_Add(example\n"
 "  ... # Download options, etc.\n"
@@ -1774,12 +1782,12 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1085
-#: ../../../../Modules/ExternalProject.cmake:1153
+#: ../../../../Modules/ExternalProject.cmake:1092
+#: ../../../../Modules/ExternalProject.cmake:1160
 msgid "``COMMAND <cmd>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1086
+#: ../../../../Modules/ExternalProject.cmake:1093
 msgid ""
 "Any of the other ``..._COMMAND`` options can have additional commands "
 "appended to them by following them with as many ``COMMAND ...`` options as "
@@ -1787,7 +1795,7 @@ msgid ""
 "supported). For example:"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1092
+#: ../../../../Modules/ExternalProject.cmake:1099
 msgid ""
 "ExternalProject_Add(example\n"
 "  ... # Download options, etc.\n"
@@ -1797,45 +1805,45 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1101
+#: ../../../../Modules/ExternalProject.cmake:1108
 msgid ""
 "It should also be noted that each build step is created via a call "
 "to :command:`ExternalProject_Add_Step`. See that command's documentation for "
 "the automatic substitutions that are supported for some options."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1106
+#: ../../../../Modules/ExternalProject.cmake:1113
 msgid "Obtaining Project Properties"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1110
+#: ../../../../Modules/ExternalProject.cmake:1117
 msgid ""
 "The ``ExternalProject_Get_Property()`` function retrieves external project "
 "target properties:"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1113
+#: ../../../../Modules/ExternalProject.cmake:1120
 msgid "ExternalProject_Get_Property(<name> <prop1> [<prop2>...])"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1117
+#: ../../../../Modules/ExternalProject.cmake:1124
 msgid ""
 "The function stores property values in variables of the same name. Property "
 "names correspond to the keyword argument names of ``ExternalProject_Add()``. "
 "For example, the source directory might be retrieved like so:"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1121
+#: ../../../../Modules/ExternalProject.cmake:1128
 msgid ""
 "ExternalProject_Get_property(myExtProj SOURCE_DIR)\n"
 "message(\"Source dir of myExtProj = ${SOURCE_DIR}\")"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1127
+#: ../../../../Modules/ExternalProject.cmake:1134
 msgid "Explicit Step Management"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1129
+#: ../../../../Modules/ExternalProject.cmake:1136
 msgid ""
 "The ``ExternalProject_Add()`` function on its own is often sufficient for "
 "incorporating an external project into the main build. Certain scenarios "
@@ -1846,18 +1854,18 @@ msgid ""
 "control needed to implement such step-level capabilities."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1139
+#: ../../../../Modules/ExternalProject.cmake:1146
 msgid ""
 "The ``ExternalProject_Add_Step()`` function specifies an additional custom "
 "step for an external project defined by an earlier call "
 "to :command:`ExternalProject_Add`:"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1143
+#: ../../../../Modules/ExternalProject.cmake:1150
 msgid "ExternalProject_Add_Step(<name> <step> [<option>...])"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1147
+#: ../../../../Modules/ExternalProject.cmake:1154
 msgid ""
 "``<name>`` is the same as the name passed to the original call "
 "to :command:`ExternalProject_Add`. The specified ``<step>`` must not be one "
@@ -1866,7 +1874,7 @@ msgid ""
 "are:"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1154
+#: ../../../../Modules/ExternalProject.cmake:1161
 msgid ""
 "The command line to be executed by this custom step (:manual:`generator "
 "expressions <cmake-generator-expressions(7)>` are supported). This option "
@@ -1874,54 +1882,54 @@ msgid ""
 "in order."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1159
+#: ../../../../Modules/ExternalProject.cmake:1166
 msgid "``COMMENT \"<text>...\"``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1160
+#: ../../../../Modules/ExternalProject.cmake:1167
 msgid "Text to be printed when the custom step executes."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1162
+#: ../../../../Modules/ExternalProject.cmake:1169
 msgid "``DEPENDEES <step>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1163
+#: ../../../../Modules/ExternalProject.cmake:1170
 msgid "Other steps (custom or pre-defined) on which this step depends."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1165
+#: ../../../../Modules/ExternalProject.cmake:1172
 msgid "``DEPENDERS <step>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1166
+#: ../../../../Modules/ExternalProject.cmake:1173
 msgid ""
 "Other steps (custom or pre-defined) that depend on this new custom step."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1168
+#: ../../../../Modules/ExternalProject.cmake:1175
 msgid "``DEPENDS <file>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1169
+#: ../../../../Modules/ExternalProject.cmake:1176
 msgid "Files on which this custom step depends."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1171
+#: ../../../../Modules/ExternalProject.cmake:1178
 msgid "``ENVIRONMENT_MODIFICATION <modification>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1174
+#: ../../../../Modules/ExternalProject.cmake:1181
 msgid ""
 "Specify environment variables that should be modified while running the "
 "commands in the external project step."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1185
+#: ../../../../Modules/ExternalProject.cmake:1192
 msgid "``INDEPENDENT <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1188
+#: ../../../../Modules/ExternalProject.cmake:1195
 msgid ""
 "Specifies whether this step is independent of the external dependencies "
 "specified by the :command:`ExternalProject_Add`'s ``DEPENDS`` option. The "
@@ -1929,14 +1937,14 @@ msgid ""
 "steps marked independent.  See policy :policy:`CMP0114`."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1193
+#: ../../../../Modules/ExternalProject.cmake:1200
 msgid ""
 "Note that this use of the term \"independent\" refers only to independence "
 "from external targets specified by the ``DEPENDS`` option and is orthogonal "
 "to a step's dependencies on other steps."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1197
+#: ../../../../Modules/ExternalProject.cmake:1204
 msgid ""
 "If a step target is created for an independent step by "
 "the :command:`ExternalProject_Add` ``STEP_TARGETS`` option or by "
@@ -1944,11 +1952,11 @@ msgid ""
 "on the external targets, but may depend on targets for other steps."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1202
+#: ../../../../Modules/ExternalProject.cmake:1209
 msgid "``BYPRODUCTS <file>...``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1205
+#: ../../../../Modules/ExternalProject.cmake:1212
 msgid ""
 "Files that will be generated by this custom step but which might or might "
 "not have their modification time updated by subsequent builds. This may also "
@@ -1959,32 +1967,32 @@ msgid ""
 "internally, which has additional documentation."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1213
+#: ../../../../Modules/ExternalProject.cmake:1220
 msgid "``ALWAYS <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1214
+#: ../../../../Modules/ExternalProject.cmake:1221
 msgid ""
 "When enabled, this option specifies that the custom step should always be "
 "run (i.e. that it is always considered out of date)."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1217
+#: ../../../../Modules/ExternalProject.cmake:1224
 msgid "``JOB_SERVER_AWARE <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1220
+#: ../../../../Modules/ExternalProject.cmake:1227
 msgid ""
 "Specifies that the custom step is aware of the GNU Make job server. See "
 "the :command:`add_custom_command` documentation of its ``JOB_SERVER_AWARE`` "
 "option for details."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1224
+#: ../../../../Modules/ExternalProject.cmake:1231
 msgid "``EXCLUDE_FROM_MAIN <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1225
+#: ../../../../Modules/ExternalProject.cmake:1232
 msgid ""
 "When enabled, this option specifies that the external project's main target "
 "does not depend on the custom step. This may cause step targets to be "
@@ -1992,11 +2000,11 @@ msgid ""
 "policy :policy:`CMP0114`."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1230
+#: ../../../../Modules/ExternalProject.cmake:1237
 msgid "``WORKING_DIRECTORY <dir>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1231
+#: ../../../../Modules/ExternalProject.cmake:1238
 msgid ""
 "Specifies the working directory to set before running the custom step's "
 "command. If this option is not specified, the directory will be the value of "
@@ -2004,27 +2012,27 @@ msgid ""
 "``ExternalProject_Add_Step()`` was called."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1236
+#: ../../../../Modules/ExternalProject.cmake:1243
 msgid "``LOG <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1237
+#: ../../../../Modules/ExternalProject.cmake:1244
 msgid ""
 "If set, this causes the output from the custom step to be captured to files "
 "in the external project's ``LOG_DIR`` if supplied or ``STAMP_DIR``."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1240
+#: ../../../../Modules/ExternalProject.cmake:1247
 msgid "``USES_TERMINAL <bool>``"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1241
+#: ../../../../Modules/ExternalProject.cmake:1248
 msgid ""
 "If enabled, this gives the custom step direct access to the terminal if "
 "possible."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1244
+#: ../../../../Modules/ExternalProject.cmake:1251
 msgid ""
 "The command line, comment, working directory and byproducts of every "
 "standard and custom step are processed to replace the tokens "
@@ -2034,26 +2042,26 @@ msgid ""
 "to :command:`ExternalProject_Add`."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1251
+#: ../../../../Modules/ExternalProject.cmake:1258
 msgid "Token replacement is extended to byproducts."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1254
+#: ../../../../Modules/ExternalProject.cmake:1261
 msgid "The ``<DOWNLOAD_DIR>`` substitution token."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1259
+#: ../../../../Modules/ExternalProject.cmake:1266
 msgid ""
 "The ``ExternalProject_Add_StepTargets()`` function generates targets for the "
 "steps listed. The name of each created target will be of the form ``<name>-"
 "<step>``:"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1263
+#: ../../../../Modules/ExternalProject.cmake:1270
 msgid "ExternalProject_Add_StepTargets(<name> <step1> [<step2>...])"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1267
+#: ../../../../Modules/ExternalProject.cmake:1274
 msgid ""
 "Creating a target for a step allows it to be used as a dependency of another "
 "target or to be triggered manually. Having targets for specific steps also "
@@ -2066,7 +2074,7 @@ msgid ""
 "ensure everything is up to date."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1277
+#: ../../../../Modules/ExternalProject.cmake:1284
 msgid ""
 "Internally, :command:`ExternalProject_Add` "
 "calls :command:`ExternalProject_Add_Step` to create each step. If any "
@@ -2077,7 +2085,7 @@ msgid ""
 "define a target for the step."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1285
+#: ../../../../Modules/ExternalProject.cmake:1292
 msgid ""
 "The ``STEP_TARGETS`` option for :command:`ExternalProject_Add` is generally "
 "the easiest way to ensure targets are created for specific steps of "
@@ -2089,7 +2097,7 @@ msgid ""
 "multiple external projects are being defined."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1294
+#: ../../../../Modules/ExternalProject.cmake:1301
 msgid ""
 "If :policy:`CMP0114` is set to ``NEW``, step targets are fully responsible "
 "for holding the custom commands implementing their steps.  The primary "
@@ -2102,13 +2110,13 @@ msgid ""
 "steps ``mkdir``, ``download``, ``update``, and ``patch`` are independent."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1305
+#: ../../../../Modules/ExternalProject.cmake:1312
 msgid ""
 "If :policy:`CMP0114` is not ``NEW``, the following deprecated behavior is "
 "available:"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1308
+#: ../../../../Modules/ExternalProject.cmake:1315
 msgid ""
 "A deprecated ``NO_DEPENDS`` option may be specified immediately after the "
 "``<name>`` and before the first step. If the ``NO_DEPENDS`` option is "
@@ -2124,7 +2132,7 @@ msgid ""
 "installed."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1321
+#: ../../../../Modules/ExternalProject.cmake:1328
 msgid ""
 "The ``INDEPENDENT_STEP_TARGETS`` option for :command:`ExternalProject_Add`, "
 "or the ``EP_INDEPENDENT_STEP_TARGETS`` directory property, tells the "
@@ -2132,7 +2140,7 @@ msgid ""
 "``NO_DEPENDS`` option for the specified steps."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1330
+#: ../../../../Modules/ExternalProject.cmake:1337
 msgid ""
 "The ``ExternalProject_Add_StepDependencies()`` function can be used to add "
 "dependencies to a step. The dependencies added must be targets CMake already "
@@ -2140,12 +2148,12 @@ msgid ""
 "targets or even step targets of another external project):"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1335
+#: ../../../../Modules/ExternalProject.cmake:1342
 msgid ""
 "ExternalProject_Add_StepDependencies(<name> <step> <target1> [<target2>...])"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1339
+#: ../../../../Modules/ExternalProject.cmake:1346
 msgid ""
 "This function takes care to set both target and file level dependencies and "
 "will ensure that parallel builds will not break. It should be used instead "
@@ -2153,17 +2161,17 @@ msgid ""
 "step targets generated by the ``ExternalProject`` module."
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1345
+#: ../../../../Modules/ExternalProject.cmake:1352
 msgid "Examples"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1347
+#: ../../../../Modules/ExternalProject.cmake:1354
 msgid ""
 "The following example shows how to download and build a hypothetical project "
 "called *FooBar* from github:"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1350
+#: ../../../../Modules/ExternalProject.cmake:1357
 msgid ""
 "include(ExternalProject)\n"
 "ExternalProject_Add(foobar\n"
@@ -2172,7 +2180,7 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1358
+#: ../../../../Modules/ExternalProject.cmake:1365
 msgid ""
 "For the sake of the example, also define a second hypothetical external "
 "project called *SecretSauce*, which is downloaded from a web server. Two "
@@ -2182,7 +2190,7 @@ msgid ""
 "are overridden. The build is only required to build the *sauce* target:"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1365
+#: ../../../../Modules/ExternalProject.cmake:1372
 msgid ""
 "find_program(MAKE_EXE NAMES gmake nmake make)\n"
 "ExternalProject_Add(secretsauce\n"
@@ -2194,17 +2202,17 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1376
+#: ../../../../Modules/ExternalProject.cmake:1383
 msgid ""
 "Suppose the build step of ``secretsauce`` requires that ``foobar`` must "
 "already be built. This could be enforced like so:"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1379
+#: ../../../../Modules/ExternalProject.cmake:1386
 msgid "ExternalProject_Add_StepDependencies(secretsauce build foobar)"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1383
+#: ../../../../Modules/ExternalProject.cmake:1390
 msgid ""
 "Another alternative would be to create a custom target for ``foobar``'s "
 "build step and make ``secretsauce`` depend on that rather than the whole "
@@ -2214,7 +2222,7 @@ msgid ""
 "project:"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1389
+#: ../../../../Modules/ExternalProject.cmake:1396
 msgid ""
 "ExternalProject_Add_StepTargets(foobar build)\n"
 "ExternalProject_Add(secretsauce\n"
@@ -2227,13 +2235,13 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1401
+#: ../../../../Modules/ExternalProject.cmake:1408
 msgid ""
 "Instead of calling :command:`ExternalProject_Add_StepTargets`, the target "
 "could be defined along with the ``foobar`` project itself:"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1404
+#: ../../../../Modules/ExternalProject.cmake:1411
 msgid ""
 "ExternalProject_Add(foobar\n"
 "  GIT_REPOSITORY git@github.com:FooCo/FooBar.git\n"
@@ -2242,7 +2250,7 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1412
+#: ../../../../Modules/ExternalProject.cmake:1419
 msgid ""
 "If many external projects should have the same set of step targets, setting "
 "a directory property may be more convenient. The ``build`` step target could "
@@ -2251,11 +2259,11 @@ msgid ""
 "with :command:`ExternalProject_Add`:"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1417
+#: ../../../../Modules/ExternalProject.cmake:1424
 msgid "set_property(DIRECTORY PROPERTY EP_STEP_TARGETS build)"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1421
+#: ../../../../Modules/ExternalProject.cmake:1428
 msgid ""
 "Lastly, suppose that ``secretsauce`` provides a script called ``makedoc`` "
 "which can be used to generate its own documentation. Further suppose that "
@@ -2264,7 +2272,7 @@ msgid ""
 "custom step and a custom target to trigger the script can be defined like so:"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1427
+#: ../../../../Modules/ExternalProject.cmake:1434
 msgid ""
 "ExternalProject_Add_Step(secretsauce docs\n"
 "  COMMAND           <SOURCE_DIR>/makedoc <BINARY_DIR>\n"
@@ -2276,10 +2284,10 @@ msgid ""
 "ExternalProject_Add_StepTargets(secretsauce docs)"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1438
+#: ../../../../Modules/ExternalProject.cmake:1445
 msgid "The custom step could then be triggered from the main build like so::"
 msgstr ""
 
-#: ../../../../Modules/ExternalProject.cmake:1440
+#: ../../../../Modules/ExternalProject.cmake:1447
 msgid "cmake --build . --target secretsauce-docs"
 msgstr ""

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CMake master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 17:42+0000\n"
+"POT-Creation-Date: 2026-11-30 20:40+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -273,7 +273,7 @@ msgid "``link``"
 msgstr ""
 
 #: ../../../manual/cmake-instrumentation.7.rst:155
-#: ../../../manual/cmake-instrumentation.7.rst:851
+#: ../../../manual/cmake-instrumentation.7.rst:874
 msgid "``custom``"
 msgstr ""
 
@@ -527,8 +527,8 @@ msgstr ""
 
 #: ../../../manual/cmake-instrumentation.7.rst:290
 #: ../../../manual/cmake-instrumentation.7.rst:497
-#: ../../../manual/cmake-instrumentation.7.rst:741
-#: ../../../manual/cmake-instrumentation.7.rst:844
+#: ../../../manual/cmake-instrumentation.7.rst:764
+#: ../../../manual/cmake-instrumentation.7.rst:867
 msgid "``version``"
 msgstr ""
 
@@ -628,7 +628,7 @@ msgid ""
 msgstr ""
 
 #: ../../../manual/cmake-instrumentation.7.rst:334
-#: ../../../manual/cmake-instrumentation.7.rst:775
+#: ../../../manual/cmake-instrumentation.7.rst:798
 msgid "``staticSystemInformation``"
 msgstr ""
 
@@ -693,7 +693,7 @@ msgstr ""
 
 #: ../../../manual/cmake-instrumentation.7.rst:370
 #: ../../../manual/cmake-instrumentation.7.rst:520
-#: ../../../manual/cmake-instrumentation.7.rst:674
+#: ../../../manual/cmake-instrumentation.7.rst:697
 msgid "Only available as of data version ``1.2``."
 msgstr ""
 
@@ -719,7 +719,7 @@ msgid ""
 msgstr ""
 
 #: ../../../manual/cmake-instrumentation.7.rst:383
-#: ../../../manual/cmake-instrumentation.7.rst:770
+#: ../../../manual/cmake-instrumentation.7.rst:793
 msgid "``trace``"
 msgstr ""
 
@@ -749,8 +749,8 @@ msgid ""
 msgstr ""
 
 #: ../../../manual/cmake-instrumentation.7.rst:400
-#: ../../../manual/cmake-instrumentation.7.rst:688
-#: ../../../manual/cmake-instrumentation.7.rst:803
+#: ../../../manual/cmake-instrumentation.7.rst:711
+#: ../../../manual/cmake-instrumentation.7.rst:826
 msgid "Example:"
 msgstr ""
 
@@ -1243,10 +1243,43 @@ msgid "If the data could not be collected, this object is ``null``."
 msgstr ""
 
 #: ../../../manual/cmake-instrumentation.7.rst:676
+msgid ""
+"The metrics are collected by the instrumentation wrapper that launches the "
+"command, and cover the process it launches plus descendants that the "
+"platform attributes to it:"
+msgstr ""
+
+#: ../../../manual/cmake-instrumentation.7.rst:680
+msgid ""
+"On POSIX platforms, the values come from ``getrusage(RUSAGE_CHILDREN)`` and "
+"include every descendant process that terminated and was waited for. "
+"``userTime`` and ``systemTime`` are summed across those processes, while "
+"``maxRSS`` is the peak of the single largest one."
+msgstr ""
+
+#: ../../../manual/cmake-instrumentation.7.rst:685
+msgid ""
+"On Windows, the wrapper runs the command inside a job object. ``userTime`` "
+"and ``systemTime`` are summed across all processes in the job. ``maxRSS`` is "
+"the larger of the launched process's peak working set and the peak committed "
+"memory of any process in the job."
+msgstr ""
+
+#: ../../../manual/cmake-instrumentation.7.rst:690
+msgid ""
+"Processes that leave the launched process tree are not counted. For example, "
+"a POSIX process that daemonizes, or a Windows process created with "
+"``CREATE_BREAKAWAY_FROM_JOB`` or by a broker outside the job. Windows app "
+"execution aliases, such as the ``python.exe`` installed under "
+"``%LOCALAPPDATA%\\Microsoft\\WindowsApps``, start the real program this way, "
+"so only the alias launcher's usage is reported."
+msgstr ""
+
+#: ../../../manual/cmake-instrumentation.7.rst:699
 msgid "``cmakeContent``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:677
+#: ../../../manual/cmake-instrumentation.7.rst:700
 msgid ""
 "The path to a `v1 CMake Content File`_ located under ``data``, which "
 "contains information about the CMake configure and generate steps "
@@ -1256,18 +1289,18 @@ msgid ""
 "generate step."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:683
+#: ../../../manual/cmake-instrumentation.7.rst:706
 msgid "``showOnly``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:684
+#: ../../../manual/cmake-instrumentation.7.rst:707
 msgid ""
 "A boolean representing whether the :option:`--show-only <ctest --show-only>` "
 "option was passed to :manual:`ctest <ctest(1)>`. Only included when ``role`` "
 "is ``ctest``."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:690
+#: ../../../manual/cmake-instrumentation.7.rst:713
 msgid ""
 "{\n"
 "  \"version\": {\n"
@@ -1308,17 +1341,17 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:727
+#: ../../../manual/cmake-instrumentation.7.rst:750
 msgid ""
 "The JSON format is described in machine-readable form by :download:`this "
 "JSON schema </manual/instrumentation/snippet-v1-schema.json>`."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:734
+#: ../../../manual/cmake-instrumentation.7.rst:757
 msgid "v1 Index File"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:736
+#: ../../../manual/cmake-instrumentation.7.rst:759
 msgid ""
 "Index files contain a list of `v1 Snippet Files <v1 Snippet File_>`_. It "
 "serves as an entry point for navigating the instrumentation data. They are "
@@ -1326,34 +1359,34 @@ msgid ""
 "`Callbacks`_ are executed."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:742
+#: ../../../manual/cmake-instrumentation.7.rst:765
 msgid ""
 "The `Data Version`_ of the index file, written as ``{ \"major\": 1, "
 "\"minor\": N }`` where ``N`` is the most recent minor version."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:745
+#: ../../../manual/cmake-instrumentation.7.rst:768
 msgid "``buildDir``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:746
+#: ../../../manual/cmake-instrumentation.7.rst:769
 msgid "The build directory of the CMake project."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:748
+#: ../../../manual/cmake-instrumentation.7.rst:771
 msgid "``dataDir``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:749
+#: ../../../manual/cmake-instrumentation.7.rst:772
 msgid ""
 "The full path to the ``<build>/.cmake/instrumentation/v1/data/`` directory."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:751
+#: ../../../manual/cmake-instrumentation.7.rst:774
 msgid "``hook``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:752
+#: ../../../manual/cmake-instrumentation.7.rst:775
 msgid ""
 "The name of the hook responsible for generating the index file. In addition "
 "to the hooks that can be specified by one of the `v1 Query Files`_, this "
@@ -1361,39 +1394,39 @@ msgid ""
 "invoking :option:`ctest --collect-instrumentation`."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:757
+#: ../../../manual/cmake-instrumentation.7.rst:780
 msgid ""
 "Note that the hook is not directly tied to what data may be available. A "
 "``postBuild`` hook, for example, may include ``test`` or ``install`` "
 "snippets, if these steps were run since the previous indexing."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:761
+#: ../../../manual/cmake-instrumentation.7.rst:784
 msgid "``snippets``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:762
+#: ../../../manual/cmake-instrumentation.7.rst:785
 msgid ""
 "Contains a list of `v1 Snippet Files <v1 Snippet File_>`_. This includes all "
 "snippet files generated since the previous index file was created. The file "
 "paths are relative to ``dataDir``."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:766
+#: ../../../manual/cmake-instrumentation.7.rst:789
 msgid ""
 "This list may be empty if indexing was run twice in succession, such as when "
 "building multiple times with both the ``preBuild`` and ``postBuild`` hooks "
 "enabled."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:771
+#: ../../../manual/cmake-instrumentation.7.rst:794
 msgid ""
 "Contains the path to the `Google Trace File`_. This includes data from all "
 "corresponding ``snippets`` in the index file. The file path is relative to "
 "``dataDir``. Only included when enabled by the `v1 Query Files`_."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:776
+#: ../../../manual/cmake-instrumentation.7.rst:799
 msgid ""
 "Specifies the static information collected about the host machine CMake is "
 "being run from. If CMake is unable to determine the value of any given "
@@ -1401,87 +1434,87 @@ msgid ""
 "a description of each of the following fields."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:781
+#: ../../../manual/cmake-instrumentation.7.rst:804
 msgid "Only included when enabled by the `v1 Query Files`_."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:783
+#: ../../../manual/cmake-instrumentation.7.rst:806
 msgid "``OSName``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:784
+#: ../../../manual/cmake-instrumentation.7.rst:807
 msgid "``OSPlatform``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:785
+#: ../../../manual/cmake-instrumentation.7.rst:808
 msgid "``OSRelease``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:786
+#: ../../../manual/cmake-instrumentation.7.rst:809
 msgid "``OSVersion``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:787
+#: ../../../manual/cmake-instrumentation.7.rst:810
 msgid "``familyId``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:788
+#: ../../../manual/cmake-instrumentation.7.rst:811
 msgid "``hostname``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:789
+#: ../../../manual/cmake-instrumentation.7.rst:812
 msgid "``is64Bits``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:790
+#: ../../../manual/cmake-instrumentation.7.rst:813
 msgid "``modelId``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:791
+#: ../../../manual/cmake-instrumentation.7.rst:814
 msgid "``modelName``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:792
+#: ../../../manual/cmake-instrumentation.7.rst:815
 msgid "``numberOfLogicalCPU``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:793
+#: ../../../manual/cmake-instrumentation.7.rst:816
 msgid "``numberOfPhysicalCPU``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:794
+#: ../../../manual/cmake-instrumentation.7.rst:817
 msgid "``processorAPICID``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:795
+#: ../../../manual/cmake-instrumentation.7.rst:818
 msgid "``processorCacheSize``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:796
+#: ../../../manual/cmake-instrumentation.7.rst:819
 msgid "``processorClockFrequency``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:797
+#: ../../../manual/cmake-instrumentation.7.rst:820
 msgid "``processorName``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:798
+#: ../../../manual/cmake-instrumentation.7.rst:821
 msgid "``totalPhysicalMemory``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:799
+#: ../../../manual/cmake-instrumentation.7.rst:822
 msgid "``totalVirtualMemory``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:800
+#: ../../../manual/cmake-instrumentation.7.rst:823
 msgid "``vendorID``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:801
+#: ../../../manual/cmake-instrumentation.7.rst:824
 msgid "``vendorString``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:805
+#: ../../../manual/cmake-instrumentation.7.rst:828
 msgid ""
 "{\n"
 "  \"version\": {\n"
@@ -1506,17 +1539,17 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:829
+#: ../../../manual/cmake-instrumentation.7.rst:852
 msgid ""
 "The JSON format is described in machine-readable form by :download:`this "
 "JSON schema </manual/instrumentation/index-v1-schema.json>`."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:836
+#: ../../../manual/cmake-instrumentation.7.rst:859
 msgid "v1 CMake Content File"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:838
+#: ../../../manual/cmake-instrumentation.7.rst:861
 msgid ""
 "CMake content files contain information about the CMake configure and "
 "generate steps. Each `v1 Snippet File`_ provides the path to one of these "
@@ -1524,65 +1557,65 @@ msgid ""
 "command."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:842
+#: ../../../manual/cmake-instrumentation.7.rst:865
 msgid "Each CMake content file contains the following:"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:845
+#: ../../../manual/cmake-instrumentation.7.rst:868
 msgid ""
 "The `Data Version`_ of the content file, written as ``{ \"major\": 1, "
 "\"minor\": N }`` where ``N`` is the most recent minor version."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:848
+#: ../../../manual/cmake-instrumentation.7.rst:871
 msgid "``project``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:849
+#: ../../../manual/cmake-instrumentation.7.rst:872
 msgid "The value of :variable:`CMAKE_PROJECT_NAME`."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:852
+#: ../../../manual/cmake-instrumentation.7.rst:875
 msgid ""
 "An object containing arbitrary JSON data specified by the user with "
 "the :ref:`cmake_instrumentation CUSTOM_CONTENT` functionality of "
 "the :command:`cmake_instrumentation` command."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:856
+#: ../../../manual/cmake-instrumentation.7.rst:879
 msgid "``targets``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:857
+#: ../../../manual/cmake-instrumentation.7.rst:880
 msgid ""
 "An object containing CMake targets, indexed by name, that have corresponding "
 "instrumentation data. Each target contains the following:"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:860
+#: ../../../manual/cmake-instrumentation.7.rst:883
 msgid "``type``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:861
+#: ../../../manual/cmake-instrumentation.7.rst:884
 msgid ""
 "The :prop_tgt:`TYPE` property of the target. Only ``EXECUTABLE``, "
 "``STATIC_LIBRARY``, ``SHARED_LIBRARY``, ``MODULE_LIBRARY`` and "
 "``OBJECT_LIBRARY`` targets are included."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:865
+#: ../../../manual/cmake-instrumentation.7.rst:888
 msgid "``labels``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:866
+#: ../../../manual/cmake-instrumentation.7.rst:889
 msgid "The :prop_tgt:`LABELS` property of the target."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:871
+#: ../../../manual/cmake-instrumentation.7.rst:894
 msgid "Google Trace File"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:873
+#: ../../../manual/cmake-instrumentation.7.rst:896
 msgid ""
 "CMake can generate a file in the `Google Trace Event Format`_ to help "
 "visualize collected instrumentation data. Enabling the ``trace`` option in "
@@ -1590,83 +1623,83 @@ msgid ""
 "``<build>/.cmake/instrumentation/v1/data/trace`` whenever `Indexing`_ occurs."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:878
+#: ../../../manual/cmake-instrumentation.7.rst:901
 msgid ""
 "Generated trace files include data from all `v1 Snippet Files <v1 Snippet "
 "File_>`_ listed in the current index file."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:881
+#: ../../../manual/cmake-instrumentation.7.rst:904
 msgid ""
 "When instrumentation data is deleted by CMake after `Indexing`_, the most "
 "recent trace file remains so that it can be manually inspected without the "
 "need for any custom `Callbacks`_."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:885
+#: ../../../manual/cmake-instrumentation.7.rst:908
 msgid ""
 "Trace files are stored in the ``JSON Array Format``, where each `v1 Snippet "
 "File`_ corresponds to a single trace event object. Each trace event contains "
 "the following data:"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:889
+#: ../../../manual/cmake-instrumentation.7.rst:912
 msgid "``name``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:890
+#: ../../../manual/cmake-instrumentation.7.rst:913
 msgid "A descriptive name generated by CMake based on the given snippet data."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:892
+#: ../../../manual/cmake-instrumentation.7.rst:915
 msgid "``cat``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:893
+#: ../../../manual/cmake-instrumentation.7.rst:916
 msgid "The ``role`` from the `v1 Snippet File`_."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:895
+#: ../../../manual/cmake-instrumentation.7.rst:918
 msgid "``ph``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:896
+#: ../../../manual/cmake-instrumentation.7.rst:919
 msgid "Currently, always ``\"X\"`` to represent \"Complete Events\"."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:898
+#: ../../../manual/cmake-instrumentation.7.rst:921
 msgid "``ts``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:899
+#: ../../../manual/cmake-instrumentation.7.rst:922
 msgid ""
 "The ``timeStart`` from the `v1 Snippet File`_, converted from milliseconds "
 "to microseconds."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:902
+#: ../../../manual/cmake-instrumentation.7.rst:925
 msgid "``dur``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:903
+#: ../../../manual/cmake-instrumentation.7.rst:926
 msgid ""
 "The ``duration`` from the `v1 Snippet File`_, converted from milliseconds to "
 "microseconds."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:906
+#: ../../../manual/cmake-instrumentation.7.rst:929
 msgid "``pid``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:907
+#: ../../../manual/cmake-instrumentation.7.rst:930
 msgid "Unused (always zero)."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:909
+#: ../../../manual/cmake-instrumentation.7.rst:932
 msgid "``tid``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:910
+#: ../../../manual/cmake-instrumentation.7.rst:933
 msgid ""
 "An integer ranging from zero to the number of concurrent jobs with which the "
 "processes being indexed ran. This is a synthetic ID calculated by CMake "
@@ -1674,11 +1707,11 @@ msgid ""
 "to produce a more useful visualization of the process concurrency."
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:915
+#: ../../../manual/cmake-instrumentation.7.rst:938
 msgid "``args``"
 msgstr ""
 
-#: ../../../manual/cmake-instrumentation.7.rst:916
+#: ../../../manual/cmake-instrumentation.7.rst:939
 msgid ""
 "Contains all data from the `v1 Snippet File`_ corresponding to this trace "
 "event."
