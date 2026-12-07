@@ -1,0 +1,93 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2000-2026 Kitware, Inc. and Contributors
+# This file is distributed under the same license as the CMake package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: CMake master\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:40+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../policy/CMP0235.rst:2
+msgid "CMP0235"
+msgstr ""
+
+#: ../../../policy/CMP0235.rst:6
+msgid "Targets reusing a precompiled header have their own compiler PDB."
+msgstr ""
+
+#: ../../../policy/CMP0235.rst:8
+msgid ""
+"With MSVC and a separate program database (``/Zi`` or ``/ZI``, "
+"see :prop_tgt:`MSVC_DEBUG_INFORMATION_FORMAT`), a target "
+"using :prop_tgt:`PRECOMPILE_HEADERS_REUSE_FROM` compiles against a copy of "
+"the compiler ``.pdb`` file of the target it reuses the precompiled header "
+"from. The copy is replaced when the precompiled header is rebuilt. In CMake "
+"4.5 and below, all sources of the target wrote their debug information to "
+"that copy, and its :prop_tgt:`COMPILE_PDB_NAME` was ignored. Sources not "
+"rebuilt with the precompiled header, such as those "
+"with :prop_sf:`SKIP_PRECOMPILE_HEADERS`, then lost their debug information. "
+"CMake 4.6 and above prefer to keep those sources off the copy.  This policy "
+"provides compatibility for projects that have not been updated to expect the "
+"behavior, for example ones installing the compiler ``.pdb`` file of a static "
+"library."
+msgstr ""
+
+#: ../../../policy/CMP0235.rst:22
+msgid ""
+"The ``OLD`` behavior for this policy writes the debug information of all "
+"sources of the target to one copy, which keeps the name of the reused "
+"target's compiler ``.pdb`` file.  The ``NEW`` behavior writes:"
+msgstr ""
+
+#: ../../../policy/CMP0235.rst:26
+msgid ""
+"Sources compiled with the precompiled header to a copy for their language. "
+"The copy keeps the name of the reused target's compiler ``.pdb`` file, with "
+"the language added (``<name>.c.pdb``, ``<name>.cxx.pdb``) if the target uses "
+"the precompiled header from more than one language."
+msgstr ""
+
+#: ../../../policy/CMP0235.rst:31
+msgid ""
+"Its other sources to the target's own compiler ``.pdb`` file, named "
+"by :prop_tgt:`COMPILE_PDB_NAME`, or after the target.  CMake 3.16 to 4.1 "
+"required :prop_tgt:`COMPILE_PDB_NAME` to be the reused target's name, which "
+"names the copy, so that value is ignored."
+msgstr ""
+
+#: ../../../policy/CMP0235.rst:36
+msgid ""
+"With MSVC compilers older than version 19.16 (VS 2017 15.9), which accept a "
+"precompiled header only with the ``.pdb`` file name it was created with, the "
+"``NEW`` behavior is the same as the ``OLD`` behavior."
+msgstr ""
+
+#: ../../../policy/CMP0235.rst:40
+msgid ""
+"The ``Embedded`` format (``/Z7``) needs no compiler ``.pdb`` files and is "
+"recommended with :prop_tgt:`PRECOMPILE_HEADERS_REUSE_FROM`."
+msgstr ""
+
+#: ../../../policy/include/STANDARD_ADVICE.rst:1
+msgid ""
+"This policy was introduced in CMake version |INTRODUCED_IN_CMAKE_VERSION|. "
+"It may be set by :command:`cmake_policy` "
+"or :command:`cmake_minimum_required`. If it is not set, CMake |"
+"WARNS_OR_DOES_NOT_WARN|, and uses ``OLD`` behavior."
+msgstr ""
+
+#: ../../../policy/include/DEPRECATED.rst:2
+msgid ""
+"The ``OLD`` behavior of a policy is :ref:`deprecated by definition <cmake-"
+"policies-intro>` and may be removed in a future version of CMake."
+msgstr ""
