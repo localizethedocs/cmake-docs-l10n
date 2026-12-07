@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CMake master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 16:16+0000\n"
+"POT-Creation-Date: 2026-12-07 21:11+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -45,7 +45,7 @@ msgid ""
 "cmake_language(PRINT_PROPERTIES\n"
 "               `TARGETS <PRINT_PROPERTIES-TARGETS_>`__ <targets>...\n"
 "               <options>...\n"
-"               [{ ALL [<filter>] | NAMED <properties>... }])\n"
+"               [{ ALL [<filter>...] | NAMED <properties>... }])\n"
 "cmake_language(PRINT_PROPERTIES\n"
 "               { `SOURCES <PRINT_PROPERTIES-SOURCES_>`__       <sources>... "
 "|\n"
@@ -361,14 +361,14 @@ msgstr ""
 
 #: ../../../command/cmake_language.rst:253
 msgid ""
-"When a call is made to :command:`find_package` or :command:"
-"`FetchContent_MakeAvailable`, the call may be forwarded to a dependency "
-"provider which then has the opportunity to fulfill the request. If the "
-"request is for one of the ``<methods>`` specified when the provider was set, "
-"CMake calls the provider's ``<command>`` with a set of method-specific "
-"arguments.  If the provider does not fulfill the request, or if the provider "
-"doesn't support the request's method, or no provider is set, the built-in :"
-"command:`find_package` or :command:`FetchContent_MakeAvailable` "
+"When a call is made to :command:`find_package` "
+"or :command:`FetchContent_MakeAvailable`, the call may be forwarded to a "
+"dependency provider which then has the opportunity to fulfill the request. "
+"If the request is for one of the ``<methods>`` specified when the provider "
+"was set, CMake calls the provider's ``<command>`` with a set of method-"
+"specific arguments.  If the provider does not fulfill the request, or if the "
+"provider doesn't support the request's method, or no provider is set, the "
+"built-in :command:`find_package` or :command:`FetchContent_MakeAvailable` "
 "implementation is used to fulfill the request in the usual way."
 msgstr ""
 
@@ -413,8 +413,8 @@ msgstr ""
 msgid ""
 "The dependency provider can only be set while processing one of the files "
 "specified by the :variable:`CMAKE_PROJECT_TOP_LEVEL_INCLUDES` variable. "
-"Thus, dependency providers can only be set as part of the first call to :"
-"command:`project`.  Calling ``cmake_language(SET_DEPENDENCY_PROVIDER)`` "
+"Thus, dependency providers can only be set as part of the first call "
+"to :command:`project`.  Calling ``cmake_language(SET_DEPENDENCY_PROVIDER)`` "
 "outside of that context will result in an error."
 msgstr ""
 
@@ -443,8 +443,8 @@ msgid ""
 "command should be specific to that provider, not something overly generic "
 "that another provider might also use.  This enables users to compose "
 "different providers in their own custom provider.  The recommended form is "
-"``xxx_provide_dependency()``, where ``xxx`` is the provider-specific part (e."
-"g. ``vcpkg_provide_dependency()``, ``conan_provide_dependency()``, "
+"``xxx_provide_dependency()``, where ``xxx`` is the provider-specific part "
+"(e.g. ``vcpkg_provide_dependency()``, ``conan_provide_dependency()``, "
 "``ourcompany_provide_dependency()``, and so on)."
 msgstr ""
 
@@ -469,11 +469,11 @@ msgstr ""
 
 #: ../../../command/cmake_language.rst:323
 msgid ""
-"The ``<method-specific-args>`` will be everything passed to the :command:"
-"`find_package` call that requested the dependency.  The first of these "
-"``<method-specific-args>`` will therefore always be the name of the "
-"dependency.  Dependency names are case-sensitive for this method because :"
-"command:`find_package` treats them case-sensitively too."
+"The ``<method-specific-args>`` will be everything passed to "
+"the :command:`find_package` call that requested the dependency.  The first "
+"of these ``<method-specific-args>`` will therefore always be the name of the "
+"dependency.  Dependency names are case-sensitive for this method "
+"because :command:`find_package` treats them case-sensitively too."
 msgstr ""
 
 #: ../../../command/cmake_language.rst:329
@@ -495,9 +495,9 @@ msgstr ""
 
 #: ../../../command/cmake_language.rst:341
 msgid ""
-"The ``<method-specific-args>`` will be everything passed to the :command:"
-"`FetchContent_Declare` call that corresponds to the requested dependency, "
-"with the following exceptions:"
+"The ``<method-specific-args>`` will be everything passed to "
+"the :command:`FetchContent_Declare` call that corresponds to the requested "
+"dependency, with the following exceptions:"
 msgstr ""
 
 #: ../../../command/cmake_language.rst:345
@@ -519,18 +519,18 @@ msgstr ""
 #: ../../../command/cmake_language.rst:351
 msgid ""
 "The first of the ``<method-specific-args>`` will always be the name of the "
-"dependency.  Dependency names are case-insensitive for this method because :"
-"module:`FetchContent` also treats them case-insensitively."
+"dependency.  Dependency names are case-insensitive for this method "
+"because :module:`FetchContent` also treats them case-insensitively."
 msgstr ""
 
 #: ../../../command/cmake_language.rst:355
 msgid ""
-"If the provider fulfills the request, it should call :command:"
-"`FetchContent_SetPopulated`, passing the name of the dependency as the first "
-"argument.  The ``SOURCE_DIR`` and ``BINARY_DIR`` arguments to that command "
-"should only be given if the provider makes the dependency's source and build "
-"directories available in exactly the same way as the built-in :command:"
-"`FetchContent_MakeAvailable` command."
+"If the provider fulfills the request, it should "
+"call :command:`FetchContent_SetPopulated`, passing the name of the "
+"dependency as the first argument.  The ``SOURCE_DIR`` and ``BINARY_DIR`` "
+"arguments to that command should only be given if the provider makes the "
+"dependency's source and build directories available in exactly the same way "
+"as the built-in :command:`FetchContent_MakeAvailable` command."
 msgstr ""
 
 #: ../../../command/cmake_language.rst:362
@@ -557,8 +557,8 @@ msgid ""
 "responsibility that their overriding version meets any requirements for that "
 "dependency and is compatible with whatever else in the project uses it. "
 "Depending on the value of :variable:`FETCHCONTENT_TRY_FIND_PACKAGE_MODE` and "
-"whether the ``OVERRIDE_FIND_PACKAGE`` option was given to :command:"
-"`FetchContent_Declare`, having "
+"whether the ``OVERRIDE_FIND_PACKAGE`` option was given "
+"to :command:`FetchContent_Declare`, having "
 "``FETCHCONTENT_SOURCE_DIR_<uppercaseDepName>`` set may also prevent the "
 "dependency provider from seeing requests for a ``find_package(depName)`` "
 "call too."
@@ -573,8 +573,9 @@ msgid ""
 "This first example only intercepts :command:`find_package` calls.  The "
 "provider command runs an external tool which copies the relevant artifacts "
 "into a provider-specific directory, if that tool knows about the dependency. "
-"It then relies on the built-in implementation to then find those artifacts. :"
-"command:`FetchContent_MakeAvailable` calls would not go through the provider."
+"It then relies on the built-in implementation to then find those "
+"artifacts. :command:`FetchContent_MakeAvailable` calls would not go through "
+"the provider."
 msgstr ""
 
 #: ../../../command/cmake_language.rst:393
@@ -598,8 +599,8 @@ msgid ""
 "\n"
 "macro(mycomp_provide_dependency method package_name)\n"
 "  execute_process(\n"
-"    COMMAND some_tool ${package_name} --installdir "
-"${MYCOMP_PROVIDER_INSTALL_DIR}\n"
+"    COMMAND some_tool ${package_name} --installdir $"
+"{MYCOMP_PROVIDER_INSTALL_DIR}\n"
 "    COMMAND_ERROR_IS_FATAL ANY\n"
 "  )\n"
 "endmacro()\n"
@@ -622,14 +623,14 @@ msgstr ""
 #: ../../../command/cmake_language.rst:423
 msgid ""
 "The next example demonstrates a provider that accepts both methods, but only "
-"handles one specific dependency.  It enforces providing Google Test using :"
-"module:`FetchContent`, but leaves all other dependencies to be fulfilled by "
-"CMake's built-in implementation.  It accepts a few different names, which "
-"demonstrates one way of working around projects that hard-code an unusual or "
-"undesirable way of adding this particular dependency to the build.  The "
-"example also demonstrates how to use the :command:`list` command to preserve "
-"variables that may be overwritten by a call to :command:"
-"`FetchContent_MakeAvailable`."
+"handles one specific dependency.  It enforces providing Google Test "
+"using :module:`FetchContent`, but leaves all other dependencies to be "
+"fulfilled by CMake's built-in implementation.  It accepts a few different "
+"names, which demonstrates one way of working around projects that hard-code "
+"an unusual or undesirable way of adding this particular dependency to the "
+"build.  The example also demonstrates how to use the :command:`list` command "
+"to preserve variables that may be overwritten by a call "
+"to :command:`FetchContent_MakeAvailable`."
 msgstr ""
 
 #: ../../../command/cmake_language.rst:433
@@ -688,10 +689,10 @@ msgstr ""
 
 #: ../../../command/cmake_language.rst:487
 msgid ""
-"The final example demonstrates how to modify arguments to a :command:"
-"`find_package` call.  It forces all such calls to have the ``QUIET`` "
-"keyword.  It uses the ``BYPASS_PROVIDER`` keyword to prevent calling the "
-"provider command recursively for the same dependency."
+"The final example demonstrates how to modify arguments to "
+"a :command:`find_package` call.  It forces all such calls to have the "
+"``QUIET`` keyword.  It uses the ``BYPASS_PROVIDER`` keyword to prevent "
+"calling the provider command recursively for the same dependency."
 msgstr ""
 
 #: ../../../command/cmake_language.rst:492
@@ -724,9 +725,9 @@ msgstr ""
 
 #: ../../../command/cmake_language.rst:519
 msgid ""
-"The current message logging level can be set either using the :cmake-option:"
-"`--log-level` command line option of the :manual:`cmake(1)` program or using "
-"the :variable:`CMAKE_MESSAGE_LOG_LEVEL` variable."
+"The current message logging level can be set either using the :cmake-"
+"option:`--log-level` command line option of the :manual:`cmake(1)` program "
+"or using the :variable:`CMAKE_MESSAGE_LOG_LEVEL` variable."
 msgstr ""
 
 #: ../../../command/cmake_language.rst:523
@@ -863,12 +864,12 @@ msgid ""
 msgstr ""
 
 #: ../../../command/cmake_language.rst:619
-#: ../../../command/cmake_language.rst:674
-#: ../../../command/cmake_language.rst:690
-#: ../../../command/cmake_language.rst:787
-#: ../../../command/cmake_language.rst:811
-#: ../../../command/cmake_language.rst:832
-#: ../../../command/cmake_language.rst:856
+#: ../../../command/cmake_language.rst:678
+#: ../../../command/cmake_language.rst:694
+#: ../../../command/cmake_language.rst:795
+#: ../../../command/cmake_language.rst:819
+#: ../../../command/cmake_language.rst:840
+#: ../../../command/cmake_language.rst:864
 msgid "Gives::"
 msgstr ""
 
@@ -891,6 +892,7 @@ msgid ""
 msgstr ""
 
 #: ../../../command/cmake_language.rst:638
+#: ../../../command/cmake_language.rst:715
 msgid "``ALL [<filter>...]`` (default)"
 msgstr ""
 
@@ -934,10 +936,17 @@ msgid ""
 msgstr ""
 
 #: ../../../command/cmake_language.rst:657
+msgid ""
+"When both regex filters are given, only variables matching both are "
+"printed.  Each filter may be given at most once; if one is repeated, only "
+"its last occurrence takes effect."
+msgstr ""
+
+#: ../../../command/cmake_language.rst:661
 msgid "``NAMED <vars>...``"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:658
+#: ../../../command/cmake_language.rst:662
 msgid ""
 "Prints one ``<var> = \"<value>\"`` entry per line, in the order given.  Note "
 "that a regular variable shadows a cache entry of the same name.  A ``<var>`` "
@@ -945,22 +954,22 @@ msgid ""
 "empty string is *defined* and prints as ``<var> = \"\"``."
 msgstr ""
 
-#: ../../../command/cmake_language.rst:664
+#: ../../../command/cmake_language.rst:668
 msgid "Printing Variables Examples"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:666
+#: ../../../command/cmake_language.rst:670
 msgid "Printing a few specific variables:"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:668
+#: ../../../command/cmake_language.rst:672
 msgid ""
 "cmake_language(\n"
 "  PRINT_VARIABLES NAMED CMAKE_C_COMPILER CMAKE_MAJOR_VERSION NOT_SET\n"
 ")"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:676
+#: ../../../command/cmake_language.rst:680
 msgid ""
 "-- Printing variables...\n"
 " Named variables:\n"
@@ -969,18 +978,18 @@ msgid ""
 "   NOT_SET = <NOTFOUND>"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:682
+#: ../../../command/cmake_language.rst:686
 msgid "Enumerating user variables and cache entries:"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:684
+#: ../../../command/cmake_language.rst:688
 msgid ""
 "set(MY_FLAG \"on\")\n"
 "set(MY_PATH \"/some/path\" CACHE FILEPATH \"\")\n"
 "cmake_language(PRINT_VARIABLES ALL NAME_REGEX \"^MY_\")"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:692
+#: ../../../command/cmake_language.rst:696
 msgid ""
 "-- Printing variables...\n"
 " Variables in scope at '/path/to/CMakeLists.txt' matching name '^MY_' (case "
@@ -989,73 +998,76 @@ msgid ""
 "   CACHE{MY_PATH}:FILEPATH = \"/some/path\""
 msgstr ""
 
-#: ../../../command/cmake_language.rst:698
+#: ../../../command/cmake_language.rst:702
 msgid "Printing Properties"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:708
+#: ../../../command/cmake_language.rst:712
 msgid ""
 "Prints the values of properties for the specified targets. The set of "
 "properties to print may be specified by one of:"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:711
-msgid "``ALL [<filter>]`` (default)"
-msgstr ""
-
-#: ../../../command/cmake_language.rst:712
+#: ../../../command/cmake_language.rst:716
 msgid ""
 "Enumerates every property set on each named target, printing one entry per "
 "property."
 msgstr ""
 
-#: ../../../command/cmake_language.rst:715
-msgid "The optional ``<filter>`` may be one of:"
+#: ../../../command/cmake_language.rst:719
+msgid "Each optional ``<filter>`` may be one of:"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:717
+#: ../../../command/cmake_language.rst:721
 msgid "``PROPERTY_NAME_REGEX <name-regex>``"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:718
+#: ../../../command/cmake_language.rst:722
 msgid "Print properties whose name matches the given regular expression."
 msgstr ""
 
-#: ../../../command/cmake_language.rst:719
+#: ../../../command/cmake_language.rst:723
 msgid "``PROPERTY_VALUE_REGEX <value-regex>``"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:720
+#: ../../../command/cmake_language.rst:724
 msgid "Print properties whose value matches the given regular expression."
 msgstr ""
 
-#: ../../../command/cmake_language.rst:722
+#: ../../../command/cmake_language.rst:726
+msgid ""
+"When both filters are given, only properties matching both are printed. Each "
+"filter may be given at most once; if one is repeated, only its last "
+"occurrence takes effect."
+msgstr ""
+
+#: ../../../command/cmake_language.rst:730
 msgid ""
 "If no property survives the regex filters for a given target, a ``CMake "
 "Warning`` is emitted in place of that target's block."
 msgstr ""
 
-#: ../../../command/cmake_language.rst:725
-#: ../../../command/cmake_language.rst:769
+#: ../../../command/cmake_language.rst:733
+#: ../../../command/cmake_language.rst:777
 msgid "``NAMED <properties>...``"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:726
-#: ../../../command/cmake_language.rst:770
+#: ../../../command/cmake_language.rst:734
+#: ../../../command/cmake_language.rst:778
 msgid ""
 "Prints exactly the named properties on each entity, in the order given. A "
 "property that is not set prints as ``<NOTFOUND>``."
 msgstr ""
 
-#: ../../../command/cmake_language.rst:729
+#: ../../../command/cmake_language.rst:737
 msgid "The ``<options>...`` are:"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:731
+#: ../../../command/cmake_language.rst:739
 msgid "``DEFERRED``"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:732
+#: ../../../command/cmake_language.rst:740
 msgid ""
 "Defers the print to generation time rather than running during configure.  "
 "Useful when the properties of interest are populated by later configure-time "
@@ -1063,11 +1075,11 @@ msgid ""
 "the named targets are printed."
 msgstr ""
 
-#: ../../../command/cmake_language.rst:737
+#: ../../../command/cmake_language.rst:745
 msgid "``FOLLOW_DEPENDENCIES``"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:738
+#: ../../../command/cmake_language.rst:746
 msgid ""
 "Implies ``DEFERRED``.  When set, the walk visits every target reachable from "
 "each named target through any linkage - ``PUBLIC``, ``INTERFACE``, "
@@ -1075,7 +1087,7 @@ msgid ""
 "properties for each."
 msgstr ""
 
-#: ../../../command/cmake_language.rst:744
+#: ../../../command/cmake_language.rst:752
 msgid ""
 "``FOLLOW_DEPENDENCIES`` does not turn on generator-expression evaluation for "
 "the property *values* this command prints. The only place generator "
@@ -1087,24 +1099,24 @@ msgid ""
 "unsubstituted. This matches the behavior of :command:`get_target_property`."
 msgstr ""
 
-#: ../../../command/cmake_language.rst:765
+#: ../../../command/cmake_language.rst:773
 msgid ""
 "Prints the values of properties for the specified source files, directories, "
 "tests, or cache entries.  Exactly one scope keyword must be specified. The "
 "set of properties to print must be specified by:"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:774
+#: ../../../command/cmake_language.rst:782
 msgid "Printing Properties Examples"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:776
+#: ../../../command/cmake_language.rst:784
 msgid ""
 "Printing the ``LOCATION`` and ``INTERFACE_INCLUDE_DIRECTORIES`` properties "
 "for both targets ``foo`` and ``bar``:"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:779
+#: ../../../command/cmake_language.rst:787
 msgid ""
 "cmake_language(\n"
 "  PRINT_PROPERTIES\n"
@@ -1113,7 +1125,7 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:789
+#: ../../../command/cmake_language.rst:797
 msgid ""
 "-- Printing properties...\n"
 " Properties for TARGET foo:\n"
@@ -1124,11 +1136,11 @@ msgid ""
 "   bar.INTERFACE_INCLUDE_DIRECTORIES = \"/usr/include;/usr/include/bar\""
 msgstr ""
 
-#: ../../../command/cmake_language.rst:797
+#: ../../../command/cmake_language.rst:805
 msgid "Printing all properties on a target, filtered to a couple of names:"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:799
+#: ../../../command/cmake_language.rst:807
 msgid ""
 "add_library(my_lib src.cpp)\n"
 "\n"
@@ -1141,7 +1153,7 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:813
+#: ../../../command/cmake_language.rst:821
 msgid ""
 "-- Printing properties...\n"
 " All properties for TARGET my_lib matching name 'AUTOMOC' and value '(ON|"
@@ -1150,13 +1162,13 @@ msgid ""
 "   my_lib.AUTOMOC_PATH_PREFIX = \"OFF\""
 msgstr ""
 
-#: ../../../command/cmake_language.rst:818
+#: ../../../command/cmake_language.rst:826
 msgid ""
 "Deferring the print of one target's properties to generation time, without "
 "visiting any dependencies:"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:821
+#: ../../../command/cmake_language.rst:829
 msgid ""
 "add_executable(myexe main.c)\n"
 "\n"
@@ -1168,18 +1180,18 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:834
+#: ../../../command/cmake_language.rst:842
 msgid ""
 "-- Printing properties...\n"
 " Properties for TARGET myexe:\n"
 "   myexe.SOURCES = \"main.c\""
 msgstr ""
 
-#: ../../../command/cmake_language.rst:838
+#: ../../../command/cmake_language.rst:846
 msgid "Printing a property on a target and every reachable dependency:"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:840
+#: ../../../command/cmake_language.rst:848
 msgid ""
 "add_library(leaflib STATIC src.c)\n"
 "set_target_properties(leaflib PROPERTIES MY_PROP \"leaf\")\n"
@@ -1196,7 +1208,7 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../command/cmake_language.rst:858
+#: ../../../command/cmake_language.rst:866
 msgid ""
 "-- Printing properties...\n"
 " Properties for TARGET mylib (and all reachable):\n"
