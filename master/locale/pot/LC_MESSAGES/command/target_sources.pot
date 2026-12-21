@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CMake master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:40+0000\n"
+"POT-Creation-Date: 2026-12-21 17:28+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -153,6 +153,7 @@ msgid ""
 msgstr ""
 
 #: ../../../command/target_sources.rst:98
+#: ../../../command/target_sources.rst:220
 msgid "``FILE_SET <set>``"
 msgstr ""
 
@@ -245,45 +246,156 @@ msgid ""
 msgstr ""
 
 #: ../../../command/target_sources.rst:156
-msgid "See Also"
-msgstr ""
-
-#: ../../../command/target_sources.rst:158
-msgid ":command:`add_executable`"
-msgstr ""
-
-#: ../../../command/target_sources.rst:159
-msgid ":command:`add_library`"
+msgid "Generated Interoperability Headers"
 msgstr ""
 
 #: ../../../command/target_sources.rst:160
+msgid ""
+"target_sources(<target>\n"
+"  [{INTERFACE|PUBLIC|PRIVATE}\n"
+"   [GENERATE_INTEROP_HEADER <lang> <filename>\n"
+"                            [BASE_DIR <dir>] [FILE_SET <set>]]...\n"
+"  ]...)"
+msgstr ""
+
+#: ../../../command/target_sources.rst:169
+msgid "Declare and generate a C/C++ interoperability header for the target."
+msgstr ""
+
+#: ../../../command/target_sources.rst:171
+msgid ""
+"Each ``target_sources(GENERATE_INTEROP_HEADER)`` entry starts with "
+"``INTERFACE``, ``PUBLIC``, or ``PRIVATE``. The scope determines whether the "
+"generated header is part of the target's interface (``INTERFACE``), is used "
+"only to build the target (``PRIVATE``), or both (``PUBLIC``). In addition to "
+"scope, the signature accepts the following arguments:"
+msgstr ""
+
+#: ../../../command/target_sources.rst:177
+msgid "``<lang>``"
+msgstr ""
+
+#: ../../../command/target_sources.rst:179
+msgid "The language exporting the C/C++ interoperability header."
+msgstr ""
+
+#: ../../../command/target_sources.rst:181
+msgid "``<filename>``"
+msgstr ""
+
+#: ../../../command/target_sources.rst:183
+msgid ""
+"The filename of the generated header. The file must be located in the base "
+"directory or a subdirectory of the base directory. This argument "
+"supports :manual:`generator expressions <cmake-generator-expressions(7)>`."
+msgstr ""
+
+#: ../../../command/target_sources.rst:187
+msgid ""
+"If a relative path is specified, the path is considered relative "
+"to :variable:`CMAKE_CURRENT_BINARY_DIR` at the time ``target_sources()`` is "
+"called, unless the path starts with ``$<``. Paths starting with a generator "
+"expression must evaluate to an absolute path."
+msgstr ""
+
+#: ../../../command/target_sources.rst:192
+msgid "``BASE_DIR <dir>``"
+msgstr ""
+
+#: ../../../command/target_sources.rst:194
+msgid ""
+"An optional base directory of the generated header. ``PRIVATE`` and "
+"``PUBLIC`` entries add the directory to the "
+"target's :prop_tgt:`INCLUDE_DIRECTORIES`. ``PUBLIC`` and ``INTERFACE`` "
+"entries add it to the target's :prop_tgt:`INTERFACE_INCLUDE_DIRECTORIES` as "
+"part of the build interface.  If a ``FILE_SET`` is specified, the directory "
+"is also added to its base directories."
+msgstr ""
+
+#: ../../../command/target_sources.rst:201
+msgid ""
+"The header is included using its path relative to ``BASE_DIR``. If no "
+"``BASE_DIR`` is specified, the value of :variable:`CMAKE_CURRENT_BINARY_DIR` "
+"is used. If a relative path is specified, the path is considered relative "
+"to :variable:`CMAKE_CURRENT_BINARY_DIR` at the time ``target_sources()`` is "
+"called, unless the path starts with ``$<``. Paths starting with a generator "
+"expression must evaluate to an absolute path. This argument "
+"supports :manual:`generator expressions <cmake-generator-expressions(7)>`."
+msgstr ""
+
+#: ../../../command/target_sources.rst:209
+msgid ""
+"Unlike ``BASE_DIRS`` in the `file set signature <File Sets_>`__, "
+"``BASE_DIR`` accepts a single directory, relative paths are relative "
+"to :variable:`CMAKE_CURRENT_BINARY_DIR`, and the default value is set "
+"to :variable:`CMAKE_CURRENT_BINARY_DIR` instead "
+"of :variable:`CMAKE_CURRENT_SOURCE_DIR`."
+msgstr ""
+
+#: ../../../command/target_sources.rst:215
+msgid ""
+"When a ``FILE_SET`` is specified, the base directory is subject to the same "
+"restriction as ``BASE_DIRS``. No two base directories of a file set may be "
+"sub-directories of each other, including those added by other calls to "
+"``target_sources()``."
+msgstr ""
+
+#: ../../../command/target_sources.rst:222
+msgid ""
+"An optional file set name to add the generated header to. The name must "
+"follow the same naming rules as in the `file set signature <File Sets_>`__. "
+"If the file set does not exist, a new file set is created with the "
+"``HEADERS`` type. The named file set must have the same visibility scope as "
+"the generated header."
+msgstr ""
+
+#: ../../../command/target_sources.rst:230
+msgid ""
+"``GENERATE_INTEROP_HEADER`` is currently implemented only for the ``Swift`` "
+"language, and only for the :ref:`Ninja Generators` and "
+"the :generator:`Xcode` generator."
+msgstr ""
+
+#: ../../../command/target_sources.rst:235
+msgid "See Also"
+msgstr ""
+
+#: ../../../command/target_sources.rst:237
+msgid ":command:`add_executable`"
+msgstr ""
+
+#: ../../../command/target_sources.rst:238
+msgid ":command:`add_library`"
+msgstr ""
+
+#: ../../../command/target_sources.rst:239
 msgid ":command:`target_compile_definitions`"
 msgstr ""
 
-#: ../../../command/target_sources.rst:161
+#: ../../../command/target_sources.rst:240
 msgid ":command:`target_compile_features`"
 msgstr ""
 
-#: ../../../command/target_sources.rst:162
+#: ../../../command/target_sources.rst:241
 msgid ":command:`target_compile_options`"
 msgstr ""
 
-#: ../../../command/target_sources.rst:163
+#: ../../../command/target_sources.rst:242
 msgid ":command:`target_include_directories`"
 msgstr ""
 
-#: ../../../command/target_sources.rst:164
+#: ../../../command/target_sources.rst:243
 msgid ":command:`target_link_libraries`"
 msgstr ""
 
-#: ../../../command/target_sources.rst:165
+#: ../../../command/target_sources.rst:244
 msgid ":command:`target_link_directories`"
 msgstr ""
 
-#: ../../../command/target_sources.rst:166
+#: ../../../command/target_sources.rst:245
 msgid ":command:`target_link_options`"
 msgstr ""
 
-#: ../../../command/target_sources.rst:167
+#: ../../../command/target_sources.rst:246
 msgid ":command:`target_precompile_headers`"
 msgstr ""

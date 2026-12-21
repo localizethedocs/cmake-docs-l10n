@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CMake master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 15:09+0000\n"
+"POT-Creation-Date: 2026-12-21 17:28+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,77 +30,125 @@ msgid "Built-In Targets"
 msgstr ""
 
 #: ../../../generator/Ninja.rst:9
+msgid ""
+"The install targets below are also available with :generator:`Ninja Multi-"
+"Config`."
+msgstr ""
+
+#: ../../../generator/Ninja.rst:12
 msgid "``all``"
 msgstr ""
 
-#: ../../../generator/Ninja.rst:11
+#: ../../../generator/Ninja.rst:14
 msgid ""
-"Depends on all targets required by the project, except those with :prop_tgt:"
-"`EXCLUDE_FROM_ALL` set to true."
+"Depends on all targets required by the project, except those "
+"with :prop_tgt:`EXCLUDE_FROM_ALL` set to true."
 msgstr ""
 
-#: ../../../generator/Ninja.rst:14
+#: ../../../generator/Ninja.rst:17
 msgid "``install``"
 msgstr ""
 
-#: ../../../generator/Ninja.rst:16
-msgid "Runs the install step."
+#: ../../../generator/Ninja.rst:19
+msgid ""
+"Runs the install step when the project has install rules. Builds ``all`` "
+"first by default, unless :variable:`CMAKE_SKIP_INSTALL_ALL_DEPENDENCY` is "
+"enabled."
 msgstr ""
 
-#: ../../../generator/Ninja.rst:18
+#: ../../../generator/Ninja.rst:23
+msgid "``install/local``"
+msgstr ""
+
+#: ../../../generator/Ninja.rst:25
+msgid ""
+"Runs the install rules for the top-level directory only, skipping its "
+"subdirectories. Available when the ``install`` target exists."
+msgstr ""
+
+#: ../../../generator/Ninja.rst:28
 msgid "``install/strip``"
 msgstr ""
 
-#: ../../../generator/Ninja.rst:22
-msgid "Runs the install followed by a ``CMAKE_STRIP`` command, if any."
-msgstr ""
-
-#: ../../../generator/Ninja.rst:24
+#: ../../../generator/Ninja.rst:32
 msgid ""
-"The ``CMAKE_STRIP`` variable will contain the platform's ``strip`` utility, "
-"which removes symbols information from generated binaries."
+"Runs the install step with binary stripping enabled. Available when the "
+"``install`` target exists and :variable:`CMAKE_STRIP` is set."
 msgstr ""
 
-#: ../../../generator/Ninja.rst:27
+#: ../../../generator/Ninja.rst:35
 msgid "``install/parallel``"
 msgstr ""
 
-#: ../../../generator/Ninja.rst:31
+#: ../../../generator/Ninja.rst:39
 msgid ""
 "Created only if the :prop_gbl:`INSTALL_PARALLEL` global property is ``ON``. "
 "Runs the install step for each subdirectory independently and in parallel."
 msgstr ""
 
-#: ../../../generator/Ninja.rst:34
+#: ../../../generator/Ninja.rst:42
 msgid "``install_prep/<component>``"
 msgstr ""
 
-#: ../../../generator/Ninja.rst:38
+#: ../../../generator/Ninja.rst:46
 msgid ""
-"Created if the project has install rules, unless the :variable:"
-"`CMAKE_SKIP_INSTALL_PREP_TARGETS` or :variable:`CMAKE_SKIP_INSTALL_RULES` "
-"variable is enabled. Builds all known build dependencies for the named "
-"install component. Components whose names cannot be represented safely are "
-"excluded. See :ref:`Install Preparation Targets` and :ref:`Target Names`."
+"Created if the project has install rules, unless "
+"the :variable:`CMAKE_SKIP_INSTALL_PREP_TARGETS` "
+"or :variable:`CMAKE_SKIP_INSTALL_RULES` variable is enabled. Builds all "
+"known build dependencies for the named install component. Components whose "
+"names cannot be represented safely are excluded. See :ref:`Install "
+"Preparation Targets` and :ref:`Target Names`."
 msgstr ""
 
-#: ../../../generator/Ninja.rst:45
+#: ../../../generator/Ninja.rst:53
 msgid "``install_prep/all``"
 msgstr ""
 
-#: ../../../generator/Ninja.rst:49
+#: ../../../generator/Ninja.rst:57
 msgid ""
-"Created if the project has install rules, unless the :variable:"
-"`CMAKE_SKIP_INSTALL_PREP_TARGETS` or :variable:`CMAKE_SKIP_INSTALL_RULES` "
-"variable is enabled. Builds all known build dependencies for an installation "
-"that does not select a component. See :ref:`Install Preparation Targets`."
+"Created if the project has install rules, unless "
+"the :variable:`CMAKE_SKIP_INSTALL_PREP_TARGETS` "
+"or :variable:`CMAKE_SKIP_INSTALL_RULES` variable is enabled. Builds all "
+"known build dependencies for an installation that does not select a "
+"component. See :ref:`Install Preparation Targets`."
 msgstr ""
 
-#: ../../../generator/Ninja.rst:55
+#: ../../../generator/Ninja.rst:63
+msgid "``package``"
+msgstr ""
+
+#: ../../../generator/Ninja.rst:64
+msgid ""
+"Runs :manual:`cpack(1)` to generate binary packages. See the :ref:`packaging "
+"targets` section of the :module:`CPack` module for more details."
+msgstr ""
+
+#: ../../../generator/Ninja.rst:68
+msgid "``package_source``"
+msgstr ""
+
+#: ../../../generator/Ninja.rst:69
+msgid ""
+"Runs :manual:`cpack(1)` to generate source packages. See the :ref:`packaging "
+"targets` section of the :module:`CPack` module for more details."
+msgstr ""
+
+#: ../../../generator/Ninja.rst:73
+msgid "``test``"
+msgstr ""
+
+#: ../../../generator/Ninja.rst:74
+msgid ""
+"Runs :manual:`ctest(1)` when testing is enabled. Does not build ``all`` "
+"first by default, unless :variable:`CMAKE_SKIP_TEST_ALL_DEPENDENCY` is "
+"disabled."
+msgstr ""
+
+#: ../../../generator/Ninja.rst:77
 msgid "``test_prep/<test-name>``"
 msgstr ""
 
-#: ../../../generator/Ninja.rst:59
+#: ../../../generator/Ninja.rst:81
 msgid ""
 "Created unless the :variable:`CMAKE_SKIP_TEST_PREP_TARGETS` variable is "
 "enabled. Builds all known build dependencies for the named test, including "
@@ -108,7 +156,7 @@ msgid ""
 "expressions in the test command, and explicit ``BUILD_DEPENDS`` entries."
 msgstr ""
 
-#: ../../../generator/Ninja.rst:64
+#: ../../../generator/Ninja.rst:86
 msgid ""
 "Tests with names that are not valid target names are excluded. If multiple "
 "tests in different directories share the same name, their dependencies are "
@@ -116,23 +164,23 @@ msgid ""
 "buildsystem(7)` manual for more details on :ref:`Target Names`."
 msgstr ""
 
-#: ../../../generator/Ninja.rst:70
+#: ../../../generator/Ninja.rst:92
 msgid ""
 "Individual ``test_prep/<test-name>`` targets are not created for tests "
 "discovered at test time, because their names are not known during generation."
 msgstr ""
 
-#: ../../../generator/Ninja.rst:76
+#: ../../../generator/Ninja.rst:98
 msgid ""
 "These targets are created by default. In CMake 4.4, they were created only "
 "if the :variable:`CMAKE_TEST_BUILD_DEPENDS` variable was enabled."
 msgstr ""
 
-#: ../../../generator/Ninja.rst:79
+#: ../../../generator/Ninja.rst:101
 msgid "``test_prep/all``"
 msgstr ""
 
-#: ../../../generator/Ninja.rst:83
+#: ../../../generator/Ninja.rst:105
 msgid ""
 "Created unless the :variable:`CMAKE_SKIP_TEST_PREP_TARGETS` variable is "
 "enabled. Depends on every generated ``test_prep/<test-name>`` target. Also "
@@ -140,85 +188,113 @@ msgid ""
 "directory property."
 msgstr ""
 
-#: ../../../generator/Ninja.rst:90
+#: ../../../generator/Ninja.rst:112
 msgid ""
-"This target is created by default. In CMake 4.4, it was created only if the :"
-"variable:`CMAKE_TEST_BUILD_DEPENDS` variable was enabled."
+"This target is created by default. In CMake 4.4, it was created only if "
+"the :variable:`CMAKE_TEST_BUILD_DEPENDS` variable was enabled."
 msgstr ""
 
-#: ../../../generator/Ninja.rst:93
+#: ../../../generator/Ninja.rst:115
 msgid ""
 "For each subdirectory ``sub/dir`` of the project, additional targets are "
 "generated:"
 msgstr ""
 
-#: ../../../generator/Ninja.rst:96
+#: ../../../generator/Ninja.rst:118
 msgid "``sub/dir/all``"
 msgstr ""
 
-#: ../../../generator/Ninja.rst:100
+#: ../../../generator/Ninja.rst:122
 msgid "Depends on all targets required by the subdirectory."
 msgstr ""
 
-#: ../../../generator/Ninja.rst:102
+#: ../../../generator/Ninja.rst:124
 msgid "``sub/dir/install``"
 msgstr ""
 
-#: ../../../generator/Ninja.rst:106
-msgid "Runs the install step in the subdirectory, if any."
+#: ../../../generator/Ninja.rst:128
+msgid ""
+"Runs the install step for the subdirectory when the project has install "
+"rules."
 msgstr ""
 
-#: ../../../generator/Ninja.rst:108
+#: ../../../generator/Ninja.rst:131
+msgid "``sub/dir/install/local``"
+msgstr ""
+
+#: ../../../generator/Ninja.rst:135
+msgid ""
+"Runs the install rules for ``sub/dir`` only, skipping its subdirectories. "
+"Available when ``sub/dir/install`` exists."
+msgstr ""
+
+#: ../../../generator/Ninja.rst:138
 msgid "``sub/dir/install/strip``"
 msgstr ""
 
-#: ../../../generator/Ninja.rst:112
+#: ../../../generator/Ninja.rst:142
 msgid ""
-"Runs the install step in the subdirectory followed by a ``CMAKE_STRIP`` "
-"command, if any."
+"Runs the install step for the subdirectory with binary stripping enabled. "
+"Available when ``sub/dir/install`` exists and :variable:`CMAKE_STRIP` is set."
 msgstr ""
 
-#: ../../../generator/Ninja.rst:115
+#: ../../../generator/Ninja.rst:146
 msgid "``sub/dir/test``"
 msgstr ""
 
-#: ../../../generator/Ninja.rst:119
-msgid "Runs the test step in the subdirectory, if any."
+#: ../../../generator/Ninja.rst:150
+msgid "Runs :manual:`ctest(1)` for the subdirectory when testing is enabled."
 msgstr ""
 
-#: ../../../generator/Ninja.rst:121
+#: ../../../generator/Ninja.rst:152
 msgid "``sub/dir/package``"
 msgstr ""
 
-#: ../../../generator/Ninja.rst:125
-msgid "Runs the package step in the subdirectory, if any."
+#: ../../../generator/Ninja.rst:156
+msgid ""
+"Runs :manual:`cpack(1)` to generate binary packages in the subdirectory, if "
+"any. See the :ref:`packaging targets` section of the :module:`CPack` module "
+"for more details."
 msgstr ""
 
-#: ../../../generator/Ninja.rst:128
+#: ../../../generator/Ninja.rst:160
+msgid "``sub/dir/package_source``"
+msgstr ""
+
+#: ../../../generator/Ninja.rst:164
+msgid ""
+"Runs :manual:`cpack(1)` to generate source packages in the subdirectory, if "
+"any. See the :ref:`packaging targets` section of the :module:`CPack` module "
+"for more details."
+msgstr ""
+
+#: ../../../generator/Ninja.rst:169
 msgid "Fortran Support"
 msgstr ""
 
-#: ../../../generator/Ninja.rst:132
+#: ../../../generator/Ninja.rst:173
 msgid ""
 "The ``Ninja`` generator conditionally supports Fortran when the ``ninja`` "
 "tool is at least version 1.10 (which has the required features)."
 msgstr ""
 
-#: ../../../generator/Ninja.rst:136
+#: ../../../generator/Ninja.rst:177
 msgid "Swift Support"
 msgstr ""
 
-#: ../../../generator/Ninja.rst:140
+#: ../../../generator/Ninja.rst:181
 msgid ""
-"The Swift support is experimental, not considered stable, and may change in "
-"future releases of CMake."
+"When using the ``Ninja`` generator, one may enable the ``Swift`` language "
+"with the :command:`enable_language` command or the :command:`project` "
+"command. It is also supported using the :generator:`Ninja Multi-Config` "
+"generator since it was added in CMake 3.17."
 msgstr ""
 
-#: ../../../generator/Ninja.rst:144
+#: ../../../generator/Ninja.rst:187
 msgid "See Also"
 msgstr ""
 
-#: ../../../generator/Ninja.rst:146
+#: ../../../generator/Ninja.rst:189
 msgid ""
 "The :generator:`Ninja Multi-Config` generator is similar to the ``Ninja`` "
 "generator, but generates multiple configurations at once."
