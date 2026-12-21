@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CMake master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 17:42+0000\n"
+"POT-Creation-Date: 2026-12-21 17:28+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -70,10 +70,41 @@ msgid "Built-in Targets"
 msgstr ""
 
 #: ../../../generator/FASTBuild.rst:35
+msgid "``install``"
+msgstr ""
+
+#: ../../../generator/FASTBuild.rst:36
+msgid ""
+"Runs the install step when the project has install rules. Builds ``all`` "
+"first by default, unless :variable:`CMAKE_SKIP_INSTALL_ALL_DEPENDENCY` is "
+"enabled."
+msgstr ""
+
+#: ../../../generator/FASTBuild.rst:40
+msgid "``install/local``"
+msgstr ""
+
+#: ../../../generator/FASTBuild.rst:41
+msgid ""
+"Runs the install rules for the top-level directory only, skipping its "
+"subdirectories. Available when the ``install`` target exists."
+msgstr ""
+
+#: ../../../generator/FASTBuild.rst:44
+msgid "``install/strip``"
+msgstr ""
+
+#: ../../../generator/FASTBuild.rst:45
+msgid ""
+"Runs the install step with binary stripping enabled. Available when the "
+"``install`` target exists and :variable:`CMAKE_STRIP` is set."
+msgstr ""
+
+#: ../../../generator/FASTBuild.rst:48
 msgid "``install_prep/<component>``"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:39
+#: ../../../generator/FASTBuild.rst:52
 msgid ""
 "Created if the project has install rules, unless "
 "the :variable:`CMAKE_SKIP_INSTALL_PREP_TARGETS` "
@@ -83,11 +114,11 @@ msgid ""
 "Preparation Targets` and :ref:`Target Names`."
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:46
+#: ../../../generator/FASTBuild.rst:59
 msgid "``install_prep/all``"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:50
+#: ../../../generator/FASTBuild.rst:63
 msgid ""
 "Created if the project has install rules, unless "
 "the :variable:`CMAKE_SKIP_INSTALL_PREP_TARGETS` "
@@ -96,11 +127,42 @@ msgid ""
 "component. See :ref:`Install Preparation Targets`."
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:56
+#: ../../../generator/FASTBuild.rst:69
+msgid "``package``"
+msgstr ""
+
+#: ../../../generator/FASTBuild.rst:70 ../../../generator/FASTBuild.rst:130
+msgid ""
+"Runs :manual:`cpack(1)` to generate binary packages. See the :ref:`packaging "
+"targets` section of the :module:`CPack` module for more details."
+msgstr ""
+
+#: ../../../generator/FASTBuild.rst:74
+msgid "``package_source``"
+msgstr ""
+
+#: ../../../generator/FASTBuild.rst:75 ../../../generator/FASTBuild.rst:135
+msgid ""
+"Runs :manual:`cpack(1)` to generate source packages. See the :ref:`packaging "
+"targets` section of the :module:`CPack` module for more details."
+msgstr ""
+
+#: ../../../generator/FASTBuild.rst:79
+msgid "``RUN_TESTS``"
+msgstr ""
+
+#: ../../../generator/FASTBuild.rst:80
+msgid ""
+"Runs :manual:`ctest(1)` when testing is enabled. Does not build ``all`` "
+"first by default, unless :variable:`CMAKE_SKIP_TEST_ALL_DEPENDENCY` is "
+"disabled."
+msgstr ""
+
+#: ../../../generator/FASTBuild.rst:83
 msgid "``test_prep/<test-name>``"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:60
+#: ../../../generator/FASTBuild.rst:87
 msgid ""
 "Created unless the :variable:`CMAKE_SKIP_TEST_PREP_TARGETS` variable is "
 "enabled. Builds all known build dependencies for the named test, including "
@@ -108,7 +170,7 @@ msgid ""
 "expressions in the test command, and explicit ``BUILD_DEPENDS`` entries."
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:65
+#: ../../../generator/FASTBuild.rst:92
 msgid ""
 "Tests with names that are not valid target names are excluded. If multiple "
 "tests in different directories share the same name, their dependencies are "
@@ -116,17 +178,17 @@ msgid ""
 "buildsystem(7)` manual for more details on :ref:`Target Names`."
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:71
+#: ../../../generator/FASTBuild.rst:98
 msgid ""
 "Individual ``test_prep/<test-name>`` targets are not created for tests "
 "discovered at test time, because their names are not known during generation."
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:75
+#: ../../../generator/FASTBuild.rst:102
 msgid "``test_prep/all``"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:79
+#: ../../../generator/FASTBuild.rst:106
 msgid ""
 "Created unless the :variable:`CMAKE_SKIP_TEST_PREP_TARGETS` variable is "
 "enabled. Depends on every generated ``test_prep/<test-name>`` target. Also "
@@ -134,161 +196,213 @@ msgid ""
 "directory property."
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:85
+#: ../../../generator/FASTBuild.rst:111
+msgid ""
+"For each subdirectory ``sub/dir`` of the project, additional targets are "
+"generated:"
+msgstr ""
+
+#: ../../../generator/FASTBuild.rst:114
+msgid "``sub/dir/install``"
+msgstr ""
+
+#: ../../../generator/FASTBuild.rst:115
+msgid ""
+"Runs the install step for the subdirectory when the project has install "
+"rules."
+msgstr ""
+
+#: ../../../generator/FASTBuild.rst:118
+msgid "``sub/dir/install/local``"
+msgstr ""
+
+#: ../../../generator/FASTBuild.rst:119
+msgid ""
+"Runs the install rules for ``sub/dir`` only, skipping its subdirectories. "
+"Available when ``sub/dir/install`` exists."
+msgstr ""
+
+#: ../../../generator/FASTBuild.rst:122
+msgid "``sub/dir/install/strip``"
+msgstr ""
+
+#: ../../../generator/FASTBuild.rst:123
+msgid ""
+"Runs the install step for the subdirectory with binary stripping enabled. "
+"Available when ``sub/dir/install`` exists and :variable:`CMAKE_STRIP` is set."
+msgstr ""
+
+#: ../../../generator/FASTBuild.rst:126
+msgid "``sub/dir/RUN_TESTS``"
+msgstr ""
+
+#: ../../../generator/FASTBuild.rst:127
+msgid "Runs :manual:`ctest(1)` for the subdirectory when testing is enabled."
+msgstr ""
+
+#: ../../../generator/FASTBuild.rst:129
+msgid "``sub/dir/package``"
+msgstr ""
+
+#: ../../../generator/FASTBuild.rst:134
+msgid "``sub/dir/package_source``"
+msgstr ""
+
+#: ../../../generator/FASTBuild.rst:140
 msgid "Caching"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:87
+#: ../../../generator/FASTBuild.rst:142
 msgid ""
 "To enable FASTBuild caching, set the cache path using "
 "the :variable:`CMAKE_FASTBUILD_CACHE_PATH` variable or the "
 "``FASTBUILD_CACHE_PATH`` environment variable."
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:91
+#: ../../../generator/FASTBuild.rst:146
 msgid "Then build with the ``-cache`` flag:"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:93
+#: ../../../generator/FASTBuild.rst:148
 msgid "cmake --build <path-to-build> -- -cache"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:97
+#: ../../../generator/FASTBuild.rst:152
 msgid ""
 "or set :variable:`CMAKE_FASTBUILD_CACHE_MODE` in the cache to "
 "have :option:`cmake --build` pass it."
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:100
+#: ../../../generator/FASTBuild.rst:155
 msgid ""
 "To store the cache elsewhere than in a directory, name a FASTBuild cache "
 "plugin with :variable:`CMAKE_FASTBUILD_CACHE_PLUGIN`, and its configuration "
 "with :variable:`CMAKE_FASTBUILD_CACHE_PLUGIN_CONFIG`."
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:106
+#: ../../../generator/FASTBuild.rst:161
 msgid "Compiler Behavior Variables"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:108
+#: ../../../generator/FASTBuild.rst:163
 msgid ""
 "The following variables control how compiler nodes are emitted in the "
 "generated ``fbuild.bff``. These settings may affect build determinism, debug "
 "info paths, include handling, and compiler argument formatting:"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:112
+#: ../../../generator/FASTBuild.rst:167
 msgid ":variable:`CMAKE_FASTBUILD_ALLOW_RESPONSE_FILE`"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:113
+#: ../../../generator/FASTBuild.rst:168
 msgid ":variable:`CMAKE_FASTBUILD_CLANG_GCC_UPDATE_XLANG_ARG`"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:114
+#: ../../../generator/FASTBuild.rst:169
 msgid ":variable:`CMAKE_FASTBUILD_CLANG_REWRITE_INCLUDES`"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:115
+#: ../../../generator/FASTBuild.rst:170
 msgid ":variable:`CMAKE_FASTBUILD_COMPILER_EXTRA_FILES`"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:116
+#: ../../../generator/FASTBuild.rst:171
 msgid ":variable:`CMAKE_FASTBUILD_FORCE_RESPONSE_FILE`"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:117
+#: ../../../generator/FASTBuild.rst:172
 msgid ":variable:`CMAKE_FASTBUILD_SOURCE_MAPPING`"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:118
+#: ../../../generator/FASTBuild.rst:173
 msgid ":variable:`CMAKE_FASTBUILD_USE_DETERMINISTIC_PATHS`"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:119
+#: ../../../generator/FASTBuild.rst:174
 msgid ":variable:`CMAKE_FASTBUILD_USE_LIGHTCACHE`"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:120
+#: ../../../generator/FASTBuild.rst:175
 msgid ":variable:`CMAKE_FASTBUILD_USE_RELATIVE_PATHS`"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:123
+#: ../../../generator/FASTBuild.rst:178
 msgid "Configuration Variables"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:125
+#: ../../../generator/FASTBuild.rst:180
 msgid "The following variables can be used to configure this generator:"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:127
+#: ../../../generator/FASTBuild.rst:182
 msgid ":variable:`CMAKE_FASTBUILD_CACHE_MODE`"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:128
+#: ../../../generator/FASTBuild.rst:183
 msgid ":variable:`CMAKE_FASTBUILD_CACHE_PATH`"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:129
+#: ../../../generator/FASTBuild.rst:184
 msgid ":variable:`CMAKE_FASTBUILD_CACHE_PLUGIN`"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:130
+#: ../../../generator/FASTBuild.rst:185
 msgid ":variable:`CMAKE_FASTBUILD_CACHE_PLUGIN_CONFIG`"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:131
+#: ../../../generator/FASTBuild.rst:186
 msgid ":variable:`CMAKE_FASTBUILD_CAPTURE_SYSTEM_ENV`"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:132
+#: ../../../generator/FASTBuild.rst:187
 msgid ":variable:`CMAKE_FASTBUILD_ENV_OVERRIDES`"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:133
+#: ../../../generator/FASTBuild.rst:188
 msgid ":variable:`CMAKE_FASTBUILD_IDE_ARGS`"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:134
+#: ../../../generator/FASTBuild.rst:189
 msgid ":variable:`CMAKE_FASTBUILD_TRACK_BYPRODUCTS_AS_OUTPUT`"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:135
+#: ../../../generator/FASTBuild.rst:190
 msgid ":variable:`CMAKE_FASTBUILD_VERBOSE_GENERATOR`"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:138
+#: ../../../generator/FASTBuild.rst:193
 msgid "Target Properties"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:140
+#: ../../../generator/FASTBuild.rst:195
 msgid ""
 "The following target properties can be used to fine-tune behavior on a per-"
 "target basis:"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:143
+#: ../../../generator/FASTBuild.rst:198
 msgid ":prop_tgt:`FASTBUILD_CACHING` - disables caching for a specific target."
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:145
+#: ../../../generator/FASTBuild.rst:200
 msgid ""
 ":prop_tgt:`FASTBUILD_DISTRIBUTION` - disables distributed compilation for a "
 "specific target."
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:149
+#: ../../../generator/FASTBuild.rst:204
 msgid "Notes"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:151
+#: ../../../generator/FASTBuild.rst:206
 msgid ""
 "This generator does not support directories as outputs of custom commands. "
 "If you do specify a directory as an output, it should be marked with the "
 "``SYMBOLIC`` property to avoid incorrect behavior."
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:154
+#: ../../../generator/FASTBuild.rst:209
 msgid ""
 "It is highly advised to use custom commands with only one output. If "
 "multiple outputs are specified, the generator will emit an additional rule "
@@ -296,32 +410,32 @@ msgid ""
 "because FASTBuild natively supports only a single output per custom step."
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:160
+#: ../../../generator/FASTBuild.rst:215
 msgid "Example"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:162
+#: ../../../generator/FASTBuild.rst:217
 msgid ""
 "cmake [<options>] -G FASTBuild -B <path-to-build> "
 "-DCMAKE_BUILD_TYPE=Release\n"
 "cmake --build <path-to-build> --target my_app"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:167
+#: ../../../generator/FASTBuild.rst:222
 msgid ""
 "This generates ``fbuild.bff`` in ``<path-to-build>`` and uses FASTBuild to "
 "build the ``my_app`` target."
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:171
+#: ../../../generator/FASTBuild.rst:226
 msgid "See Also"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:173
+#: ../../../generator/FASTBuild.rst:228
 msgid ":manual:`cmake-generators(7)`"
 msgstr ""
 
-#: ../../../generator/FASTBuild.rst:174
+#: ../../../generator/FASTBuild.rst:229
 msgid ""
 "`FASTBuild Documentation <https://www.fastbuild.org/docs/"
 "documentation.html>`_"
